@@ -1,0 +1,2314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Medissage Centers — Sacred Spaces for Healing & Transformation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════
+   DESIGN TOKENS — Blue & White
+═══════════════════════════════════════ */
+:root {
+  --blue-900: #0C1A3A;
+  --blue-800: #112255;
+  --blue-700: #1A3470;
+  --blue-600: #1E4DB7;
+  --blue-500: #2563EB;
+  --blue-400: #3B82F6;
+  --blue-300: #93C5FD;
+  --blue-100: #DBEAFE;
+  --blue-50:  #EFF6FF;
+
+  --white:    #FFFFFF;
+  --off-white:#F8FAFF;
+  --gray-100: #F1F5F9;
+  --gray-200: #E2E8F0;
+  --gray-300: #CBD5E1;
+  --gray-500: #64748B;
+  --gray-700: #334155;
+  --gray-900: #0F172A;
+
+  --text:     #0F172A;
+  --text-sub: #475569;
+  --text-faint:#94A3B8;
+
+  --radius:   12px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.06);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.07);
+  --shadow-blue: 0 4px 20px rgba(37,99,235,0.25);
+}
+
+/* ═══════════════════════════════════════
+   RESET
+═══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--white);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+button { font-family: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--gray-100); }
+::-webkit-scrollbar-thumb { background: var(--blue-400); border-radius: 99px; }
+
+/* ═══════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════ */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 68px;
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-sm);
+  display: flex; align-items: center;
+}
+.nav-inner {
+  width: 100%; max-width: 1200px; margin: 0 auto;
+  padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  background: none; border: none; cursor: pointer; padding: 0;
+  flex-shrink: 0;
+}
+.nav-logo img {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+.nav-logo-fallback {
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-size: 1.3rem; font-weight: 700;
+  color: var(--blue-800);
+}
+.nav-links { display: flex; align-items: center; gap: 1px; }
+.nav-btn {
+  padding: 7px 12px; border-radius: var(--radius-sm);
+  font-size: 0.83rem; font-weight: 500; color: var(--text-sub);
+  background: none; border: none;
+  transition: color 0.18s, background 0.18s;
+  white-space: nowrap;
+}
+.nav-btn:hover { color: var(--blue-600); background: var(--blue-50); }
+.nav-btn.active { color: var(--blue-600); background: var(--blue-50); }
+.nav-cta {
+  margin-left: 8px;
+  padding: 8px 20px; border-radius: 99px;
+  font-size: 0.83rem; font-weight: 600; color: var(--white);
+  background: var(--blue-600); border: none;
+  box-shadow: var(--shadow-blue);
+  transition: background 0.18s, transform 0.15s, box-shadow 0.18s;
+}
+.nav-cta:hover { background: var(--blue-700); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(37,99,235,0.35); }
+
+/* Dropdown */
+.nav-dd { position: relative; }
+.nav-dd-menu {
+  position: absolute; top: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 6px;
+  min-width: 210px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.18s, transform 0.18s;
+  box-shadow: var(--shadow-lg);
+  z-index: 300;
+}
+.nav-dd:hover .nav-dd-menu,
+.nav-dd.open .nav-dd-menu {
+  opacity: 1; pointer-events: all;
+  transform: translateX(-50%) translateY(0);
+}
+.dd-item {
+  display: block; width: 100%; padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.83rem; font-weight: 400; color: var(--text-sub);
+  background: none; border: none;
+  text-align: left; font-family: inherit;
+  -webkit-appearance: none;
+  transition: color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+.dd-item:hover { color: var(--blue-600); background: var(--blue-50); }
+
+/* Hamburger */
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; padding: 6px; border-radius: var(--radius-sm);
+}
+.hamburger span {
+  display: block; width: 20px; height: 1.5px;
+  background: var(--gray-700); border-radius: 2px;
+  transition: transform 0.25s, opacity 0.25s;
+}
+
+/* ═══════════════════════════════════════
+   MOBILE NAV
+═══════════════════════════════════════ */
+#mob-nav {
+  display: none; position: fixed; inset: 0; z-index: 190;
+  background: var(--white);
+  flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  padding-top: 68px;
+}
+#mob-nav.open { display: flex; }
+.mob-link {
+  font-size: 1.4rem; font-weight: 500; color: var(--text-sub);
+  background: none; border: none; padding: 10px 0;
+  transition: color 0.18s;
+}
+.mob-link:hover, .mob-link.active { color: var(--blue-600); }
+
+/* ═══════════════════════════════════════
+   PAGES & LAYOUT
+═══════════════════════════════════════ */
+.page { display: none; position: relative; z-index: 1; padding-top: 68px; min-height: 100vh; }
+.page.active { display: block; }
+.page-enter { animation: fadeSlide 0.45s cubic-bezier(0.22,1,0.36,1) both; }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+.section { padding: 80px 0; }
+.section-alt { background: var(--off-white); border-top: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); }
+.section + .section { border-top: 1px solid var(--gray-200); }
+
+/* ═══════════════════════════════════════
+   TYPOGRAPHY
+═══════════════════════════════════════ */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--blue-600); margin-bottom: 12px;
+}
+.eyebrow::before { content: ''; display: block; width: 20px; height: 2px; background: var(--blue-500); border-radius: 2px; }
+.h1 {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: clamp(2.8rem, 5.5vw, 4.8rem); font-weight: 700;
+  line-height: 1.1; letter-spacing: -0.02em; color: var(--blue-900);
+}
+.h2 {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700;
+  line-height: 1.15; letter-spacing: -0.01em;
+  color: var(--blue-900); margin-bottom: 14px;
+}
+.h3 { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+.lead { font-size: 1.05rem; line-height: 1.8; color: var(--text-sub); max-width: 580px; margin-top: 12px; }
+.body { font-size: 0.9rem; line-height: 1.8; color: var(--text-sub); }
+.body + .body { margin-top: 10px; }
+
+/* ═══════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════ */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 26px; border-radius: 99px;
+  font-size: 0.88rem; font-weight: 600; border: none;
+  transition: background 0.18s, transform 0.15s, box-shadow 0.18s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-blue { background: var(--blue-600); color: var(--white); box-shadow: var(--shadow-blue); }
+.btn-blue:hover { background: var(--blue-700); box-shadow: 0 6px 28px rgba(37,99,235,0.35); }
+.btn-outline { background: var(--white); color: var(--blue-600); border: 1.5px solid var(--blue-300); }
+.btn-outline:hover { background: var(--blue-50); border-color: var(--blue-500); }
+.btn-ghost { background: var(--gray-100); color: var(--text-sub); }
+.btn-ghost:hover { background: var(--gray-200); color: var(--text); }
+
+/* ═══════════════════════════════════════
+   CARD
+═══════════════════════════════════════ */
+.card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 26px 24px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.22s, border-color 0.22s, transform 0.22s;
+}
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--blue-200, #BFDBFE);
+  transform: translateY(-2px);
+}
+.card-icon {
+  width: 42px; height: 42px; border-radius: 10px;
+  background: var(--blue-50); border: 1px solid var(--blue-100);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; margin-bottom: 16px;
+}
+.card-tag {
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--blue-500);
+  margin-bottom: 6px; display: block;
+}
+
+/* ═══════════════════════════════════════
+   GRIDS
+═══════════════════════════════════════ */
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.mt-8  { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mt-32 { margin-top: 32px; }
+.mt-40 { margin-top: 40px; }
+.mt-48 { margin-top: 48px; }
+.flex-gap { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+.hero-section {
+  background: linear-gradient(155deg, var(--blue-900) 0%, var(--blue-700) 55%, var(--blue-600) 100%);
+  padding: 100px 0 80px;
+  position: relative; overflow: hidden;
+}
+.hero-section::before {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 80% at 80% 50%, rgba(59,130,246,0.25) 0%, transparent 65%),
+    radial-gradient(ellipse 35% 50% at 5% 90%, rgba(30,77,183,0.3) 0%, transparent 60%);
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 72px; align-items: center;
+  position: relative; z-index: 1;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--blue-300); margin-bottom: 20px;
+}
+.hero-eyebrow::before { content: ''; width: 20px; height: 1.5px; background: var(--blue-300); }
+.hero-h1 {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: clamp(2.8rem, 5vw, 4.6rem); font-weight: 700;
+  line-height: 1.08; letter-spacing: -0.02em;
+  color: var(--white); margin-bottom: 20px;
+}
+.hero-h1 em { font-style: normal; color: var(--blue-300); }
+.hero-sub { font-size: 1rem; line-height: 1.8; color: rgba(255,255,255,0.72); margin-bottom: 36px; max-width: 440px; }
+.hero-stats {
+  display: flex; gap: 32px;
+  margin-top: 48px; padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+.stat-val { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.7rem; font-weight: 700; color: var(--white); line-height: 1; }
+.stat-key { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-top: 4px; }
+.hero-img-wrap {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.hero-img-wrap img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+.hero-img-placeholder {
+  width: 100%; aspect-ratio: 4/3;
+  background: rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem;
+}
+
+/* ═══════════════════════════════════════
+   PULL QUOTE
+═══════════════════════════════════════ */
+.pull-quote {
+  border-left: 3px solid var(--blue-400);
+  padding: 18px 24px;
+  background: var(--blue-50);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 32px 0;
+}
+.pull-quote p {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem); line-height: 1.75;
+  color: var(--blue-900);
+}
+
+/* ═══════════════════════════════════════
+   NUMBERED LIST
+═══════════════════════════════════════ */
+.num-list { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+.num-item {
+  display: flex; gap: 20px; align-items: flex-start;
+  padding: 18px 22px;
+  background: var(--white); border: 1px solid var(--gray-200);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.num-item:hover { border-color: var(--blue-300); box-shadow: var(--shadow-md); }
+.num-n {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 1.4rem; font-weight: 700; color: var(--blue-400);
+  line-height: 1; flex-shrink: 0; min-width: 28px; padding-top: 2px;
+}
+.num-body { font-size: 0.88rem; line-height: 1.78; color: var(--text-sub); }
+
+/* ═══════════════════════════════════════
+   ABOUT SPLIT
+═══════════════════════════════════════ */
+.about-split { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.about-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 1px solid var(--gray-200); }
+
+/* ═══════════════════════════════════════
+   BANNER STRIP
+═══════════════════════════════════════ */
+.banner {
+  background: var(--blue-600);
+  padding: 48px 0; text-align: center;
+}
+.banner p {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem); line-height: 1.7;
+  color: var(--white); max-width: 800px; margin: 0 auto;
+  opacity: 0.93;
+}
+
+/* ═══════════════════════════════════════
+   GALLERY
+═══════════════════════════════════════ */
+.gallery-grid {
+  columns: 3;
+  column-gap: 12px;
+  margin-top: 40px;
+}
+.gal-item {
+  break-inside: avoid;
+  margin-bottom: 12px;
+  border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--gray-200); position: relative;
+  background: var(--gray-100);
+  box-shadow: var(--shadow-sm);
+  display: block;
+}
+.gal-item img { width: 100%; height: auto; display: block; transition: transform 0.5s ease; }
+.gal-item:hover img { transform: scale(1.04); }
+.gal-cap {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 28px 14px 12px;
+  background: linear-gradient(to top, rgba(12,26,58,0.85), transparent);
+  font-size: 0.78rem; letter-spacing: 0.04em; color: rgba(255,255,255,0.92);
+  opacity: 0; transition: opacity 0.25s;
+}
+.gal-item:hover .gal-cap { opacity: 1; }
+@media (max-width: 900px) { .gallery-grid { columns: 2; } }
+@media (max-width: 500px)  { .gallery-grid { columns: 1; } }
+
+/* ═══════════════════════════════════════
+   EVENTS
+═══════════════════════════════════════ */
+.event-list { display: flex; flex-direction: column; gap: 10px; margin-top: 36px; }
+.event-row {
+  display: flex; align-items: center; gap: 24px;
+  padding: 20px 24px;
+  background: var(--white); border: 1px solid var(--gray-200);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.event-row:hover { border-color: var(--blue-300); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.event-date { text-align: center; flex-shrink: 0; min-width: 48px; }
+.event-day { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.7rem; font-weight: 700; color: var(--blue-600); line-height: 1; }
+.event-mon { font-size: 0.67rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-faint); }
+.event-sep { width: 1px; height: 36px; background: var(--gray-200); flex-shrink: 0; }
+.event-name { font-size: 0.93rem; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.event-meta { font-size: 0.8rem; color: var(--text-sub); }
+
+/* ═══════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════ */
+.contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 56px; align-items: start; margin-top: 48px; }
+.info-block { display: flex; flex-direction: column; gap: 20px; }
+.info-row { display: flex; gap: 14px; align-items: flex-start; }
+.info-icon {
+  width: 36px; height: 36px; border-radius: 9px;
+  background: var(--blue-50); border: 1px solid var(--blue-100);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; flex-shrink: 0;
+}
+.info-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-500); margin-bottom: 2px; }
+.info-val { font-size: 0.88rem; color: var(--text-sub); line-height: 1.6; }
+.badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 16px; border-radius: 99px;
+  background: var(--gray-100); border: 1px solid var(--gray-200);
+  font-size: 0.8rem; color: var(--text-sub); cursor: pointer;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+.badge:hover { background: var(--blue-50); border-color: var(--blue-200, #BFDBFE); color: var(--blue-600); }
+
+/* Form */
+.form-card {
+  background: var(--white); border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg); padding: 32px;
+  box-shadow: var(--shadow-md);
+}
+.form-row { margin-bottom: 16px; }
+.form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-label { display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 6px; }
+.form-input, .form-textarea {
+  width: 100%; padding: 10px 13px; border-radius: var(--radius-sm);
+  background: var(--gray-50, #F8FAFF); border: 1.5px solid var(--gray-200);
+  color: var(--text); font-family: inherit; font-size: 0.88rem;
+  transition: border-color 0.18s, box-shadow 0.18s; outline: none;
+}
+.form-input:focus, .form-textarea:focus {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+}
+.form-textarea { resize: vertical; min-height: 110px; }
+
+/* ═══════════════════════════════════════
+   SWAMI PAGE
+═══════════════════════════════════════ */
+.swami-layout { max-width: 660px; margin: 0 auto; padding: 72px 0; text-align: center; }
+.swami-avatar {
+  width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 24px;
+  background: var(--blue-50); border: 2px solid var(--blue-100);
+  display: flex; align-items: center; justify-content: center; font-size: 2.4rem;
+}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer {
+  background: var(--blue-900);
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding: 56px 0 28px;
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+.footer-logo-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.footer-logo-img { height: 32px; filter: brightness(0) invert(1); opacity: 0.8; }
+.footer-logo-name { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem; color: var(--white); }
+.footer-brand p { font-size: 0.83rem; color: rgba(255,255,255,0.45); line-height: 1.75; max-width: 240px; }
+.footer-col h4 { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 14px; }
+.footer-link {
+  display: block; font-size: 0.83rem; color: rgba(255,255,255,0.55);
+  background: none; border: none; text-align: left; padding: 0;
+  margin-bottom: 9px; cursor: pointer; font-family: inherit;
+  transition: color 0.18s;
+}
+.footer-link:hover { color: var(--white); }
+.footer-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid rgba(255,255,255,0.07); padding-top: 22px;
+  font-size: 0.78rem; color: rgba(255,255,255,0.3);
+}
+
+/* ═══════════════════════════════════════
+   SCROLL TOP
+═══════════════════════════════════════ */
+#top-btn {
+  position: fixed; bottom: 24px; right: 24px; z-index: 300;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--blue-600); border: none; color: var(--white);
+  font-size: 0.9rem; display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-blue); cursor: pointer;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.2s;
+}
+#top-btn.show { opacity: 1; pointer-events: all; }
+#top-btn:hover { transform: translateY(-2px); }
+
+/* ═══════════════════════════════════════
+   SCROLL-REVEAL ANIMATIONS
+═══════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.93);
+  transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+/* staggered children */
+.stagger > * { opacity: 0; transform: translateY(24px); transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1), transform 0.55s cubic-bezier(0.22,1,0.36,1); }
+.stagger.visible > *:nth-child(1) { opacity:1; transform:none; transition-delay: 0s; }
+.stagger.visible > *:nth-child(2) { opacity:1; transform:none; transition-delay: 0.08s; }
+.stagger.visible > *:nth-child(3) { opacity:1; transform:none; transition-delay: 0.16s; }
+.stagger.visible > *:nth-child(4) { opacity:1; transform:none; transition-delay: 0.24s; }
+.stagger.visible > *:nth-child(5) { opacity:1; transform:none; transition-delay: 0.32s; }
+.stagger.visible > *:nth-child(6) { opacity:1; transform:none; transition-delay: 0.40s; }
+.stagger.visible > *:nth-child(7) { opacity:1; transform:none; transition-delay: 0.48s; }
+.stagger.visible > *:nth-child(8) { opacity:1; transform:none; transition-delay: 0.56s; }
+
+/* ═══════════════════════════════════════
+   NAVBAR SCROLL STATE
+═══════════════════════════════════════ */
+#navbar { transition: box-shadow 0.3s, background 0.3s; }
+#navbar.scrolled {
+  box-shadow: 0 4px 24px rgba(12,26,58,0.10);
+}
+
+/* ═══════════════════════════════════════
+   HERO SLIDESHOW
+═══════════════════════════════════════ */
+.hero-img-wrap { position: relative; overflow: hidden; border-radius: var(--radius-lg); }
+.hero-slide {
+  position: absolute; inset: 0;
+  opacity: 0;
+  transition: opacity 1.4s cubic-bezier(0.4,0,0.2,1);
+  pointer-events: none;
+}
+.hero-slide.active {
+  opacity: 1;
+  position: relative;
+  pointer-events: auto;
+}
+.hero-slide img {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block;
+  transform: scale(1.04);
+  transition: transform 8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.hero-slide.active img { transform: scale(1); }
+
+/* ═══════════════════════════════════════
+   IMAGE STRIP (inline images on pages)
+═══════════════════════════════════════ */
+.img-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 36px;
+}
+.img-strip img {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.45s cubic-bezier(0.22,1,0.36,1), box-shadow 0.45s;
+}
+.img-strip img:hover { transform: scale(1.03); box-shadow: var(--shadow-lg); }
+@media (max-width:680px) { .img-strip { grid-template-columns: 1fr 1fr; } }
+
+/* ═══════════════════════════════════════
+   FULL-WIDTH CINEMATIC IMAGE
+═══════════════════════════════════════ */
+.cinematic {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  object-position: center 40%;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
+}
+.cinematic:hover { transform: scale(1.01); }
+.cinematic-wrap {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  margin-top: 36px;
+}
+
+/* ═══════════════════════════════════════
+   RETREAT PHOTO GRID
+═══════════════════════════════════════ */
+.retreat-photos {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 220px 220px;
+  gap: 10px;
+  margin-top: 36px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.retreat-photos img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
+}
+.retreat-photos img:hover { transform: scale(1.04); }
+.retreat-photos .rp-main { grid-row: 1 / 3; overflow: hidden; }
+.retreat-photos .rp-side { overflow: hidden; }
+@media (max-width:680px) {
+  .retreat-photos { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .retreat-photos .rp-main { grid-row: auto; }
+}
+
+/* ═══════════════════════════════════════
+   SWAMI PORTRAIT
+═══════════════════════════════════════ */
+.swami-portrait {
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--blue-100);
+  box-shadow: var(--shadow-lg);
+  margin: 0 auto 24px;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s;
+}
+.swami-portrait:hover { transform: scale(1.04); box-shadow: 0 12px 40px rgba(37,99,235,0.2); }
+
+/* ═══════════════════════════════════════
+   HERO AMBIENT BG ANIMATION
+═══════════════════════════════════════ */
+.hero-section::after {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 30% 40% at 15% 20%, rgba(59,130,246,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 20% 30% at 90% 80%, rgba(147,197,253,0.12) 0%, transparent 55%);
+  animation: ambientShift 8s ease-in-out infinite alternate;
+}
+@keyframes ambientShift {
+  from { opacity: 0.6; transform: scale(1); }
+  to   { opacity: 1;   transform: scale(1.04); }
+}
+
+/* ═══════════════════════════════════════
+   CURSOR ORB
+═══════════════════════════════════════ */
+#hero-orb {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  /* start off-screen */
+  top: 0; left: 0;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle,
+    rgba(99, 179, 255, 0.22) 0%,
+    rgba(59, 130, 246, 0.14) 35%,
+    rgba(30, 77, 183, 0.06) 65%,
+    transparent 100%
+  );
+  transition: transform 0.08s linear, opacity 0.4s ease;
+  opacity: 0;
+  will-change: transform;
+  mix-blend-mode: screen;
+}
+
+/* ═══════════════════════════════════════
+   FLOATING IMAGE BADGE ON HERO
+═══════════════════════════════════════ */
+.hero-badge {
+  position: absolute; bottom: -18px; left: 20px;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  box-shadow: var(--shadow-md);
+  display: flex; align-items: center; gap: 10px;
+  border: 1px solid var(--gray-200);
+  animation: floatBadge 4s ease-in-out infinite;
+}
+.hero-badge-icon { font-size: 1.4rem; }
+.hero-badge-text { font-size: 0.75rem; font-weight: 600; color: var(--text); line-height: 1.3; }
+.hero-badge-text span { display: block; font-weight: 400; color: var(--text-sub); font-size: 0.68rem; }
+@keyframes floatBadge {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+/* ═══════════════════════════════════════
+   SMOOTH IMG LOAD FADE
+═══════════════════════════════════════ */
+.img-fade { opacity: 0; transition: opacity 0.6s ease; }
+.img-fade.loaded { opacity: 1; }
+
+/* ═══════════════════════════════════════
+   EVENT CARDS
+═══════════════════════════════════════ */
+.ev-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+.ev-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s;
+  display: flex; flex-direction: column;
+}
+.ev-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.ev-card-img-wrap {
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: var(--gray-100);
+}
+.ev-card-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.55s cubic-bezier(0.22,1,0.36,1);
+}
+.ev-card:hover .ev-card-img-wrap img { transform: scale(1.06); }
+.ev-card-body {
+  padding: 20px 22px 24px;
+  display: flex; flex-direction: column; flex: 1;
+}
+.ev-card-title {
+  font-size: 1rem; font-weight: 600; color: var(--text);
+  margin: 8px 0 10px; line-height: 1.4;
+}
+.ev-card-desc { font-size: 0.84rem; line-height: 1.72; color: var(--text-sub); flex: 1; }
+.ev-badge {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px; border-radius: 99px;
+  font-size: 0.67rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--blue-50); color: var(--blue-600);
+  border: 1px solid var(--blue-100);
+}
+.ev-badge-current { background: #ECFDF5; color: #059669; border-color: #A7F3D0; }
+.ev-badge-norway  { background: #FFF7ED; color: #C2410C; border-color: #FED7AA; }
+
+/* Event feature (big top card) */
+.ev-feature {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 40px;
+  align-items: center;
+  background: var(--blue-900);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.ev-feature-img {
+  width: 100%; height: 420px; object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+.ev-feature:hover .ev-feature-img { transform: scale(1.02); }
+.ev-feature-body { padding: 40px 40px 40px 0; }
+.ev-feature-body .ev-badge { margin-bottom: 14px; }
+.ev-title {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: clamp(1.3rem, 2.5vw, 2rem); font-weight: 700;
+  line-height: 1.25; color: var(--white); margin: 10px 0 14px;
+}
+.ev-desc { font-size: 0.9rem; line-height: 1.8; color: rgba(255,255,255,0.65); margin-bottom: 24px; }
+@media (max-width:800px) {
+  .ev-feature { grid-template-columns: 1fr; }
+  .ev-feature-img { height: 240px; }
+  .ev-feature-body { padding: 28px; }
+}
+
+/* Event split (for healing update etc) */
+.ev-split {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 48px; align-items: center;
+  margin-top: 32px;
+}
+.ev-split-img {
+  overflow: hidden; border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.ev-split-img img {
+  width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block;
+  transition: transform 0.55s cubic-bezier(0.22,1,0.36,1);
+}
+.ev-split-img:hover img { transform: scale(1.04); }
+.ev-split-body .ev-title { color: var(--blue-900); }
+.ev-split-body .ev-desc { color: var(--text-sub); }
+@media (max-width:800px) { .ev-split { grid-template-columns: 1fr; gap: 28px; } }
+
+/* Eclipse grid */
+.ev-eclipse-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 10px;
+}
+.ev-eclipse-img {
+  position: relative; overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.ev-eclipse-img img {
+  width: 100%; height: 220px; object-fit: cover; display: block;
+  transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
+}
+.ev-eclipse-img:hover img { transform: scale(1.05); }
+.ev-eclipse-img:first-child { grid-column: 1 / 2; grid-row: 1 / 3; }
+.ev-eclipse-img:first-child img { height: 100%; }
+@media (max-width:680px) {
+  .ev-eclipse-grid { grid-template-columns: 1fr 1fr; }
+  .ev-eclipse-img:first-child { grid-column: auto; grid-row: auto; }
+  .ev-eclipse-img:first-child img { height: 200px; }
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media (max-width: 900px) {
+  .hero-grid, .about-split, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gal-item.tall { grid-row: auto; }
+  .hero-section { padding: 72px 0 60px; }
+}
+@media (max-width: 680px) {
+  #navbar { height: 60px; }
+  .nav-inner { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .page { padding-top: 60px; }
+  .container { padding: 0 20px; }
+  .section { padding: 56px 0; }
+  .hero-stats { gap: 20px; flex-wrap: wrap; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .form-2 { grid-template-columns: 1fr; }
+  .hero-h1 { font-size: 2.4rem; }
+  .banner { padding: 36px 20px; }
+}
+</style>
+</head>
+<body>
+
+<button id="top-btn" aria-label="Back to top">↑</button>
+
+<!-- ═══════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+
+    <button class="nav-logo" data-page="home">
+      <img
+        src="wp-content/uploads/2017/08/cropped-medissage_transparent.png"
+        alt="Medissage Centers"
+        id="navLogoImg"
+        onerror="this.style.display='none'; document.getElementById('navLogoFallback').style.display='block';"
+      />
+      <span class="nav-logo-fallback" id="navLogoFallback" style="display:none">Medissage</span>
+    </button>
+
+    <div class="nav-links">
+      <button class="nav-btn active" data-page="home">Home</button>
+      <button class="nav-btn" data-page="about">About</button>
+      <button class="nav-btn" data-page="retreat">Retreat Facility</button>
+      <button class="nav-btn" data-page="advisory">Advisory Board</button>
+      <button class="nav-btn" data-page="swami">Swami Gyankirti</button>
+      <button class="nav-btn" data-page="gallery">Gallery</button>
+
+      <div class="nav-dd">
+        <button class="nav-btn dd-trigger">Projects ▾</button>
+        <div class="nav-dd-menu">
+          <button class="dd-item" data-page="worldpeace">Centers for World Peace</button>
+          <button class="dd-item" data-page="sacredspaces">Medissage Sacred Spaces</button>
+          <button class="dd-item" data-page="carver">Carver Mandela Institute</button>
+        </div>
+      </div>
+
+      <div class="nav-dd">
+        <button class="nav-btn dd-trigger">Equipment ▾</button>
+        <div class="nav-dd-menu">
+          <button class="dd-item" data-page="eq-photongenie">The Photon Genie</button>
+          <button class="dd-item" data-page="eq-photongenius">The Photon Genius</button>
+          <button class="dd-item" data-page="eq-migun">Migun Bed</button>
+          <button class="dd-item" data-page="eq-sauna">Sauna</button>
+          <button class="dd-item" data-page="eq-hottub">Hot Tub</button>
+          <button class="dd-item" data-page="eq-bowflex">Bowflex Revolution Home Gym</button>
+          <button class="dd-item" data-page="eq-treadmill">Treadmill</button>
+          <button class="dd-item" data-page="eq-inada">Inada Dream Wave Massage Chair</button>
+        </div>
+      </div>
+
+      <button class="nav-btn" data-page="calendar">Calendar</button>
+      <button class="nav-btn" data-page="events">Events</button>
+      <button class="nav-btn" data-page="contact">Contact</button>
+      <button class="nav-btn" data-page="donations">Donations</button>
+      <button class="nav-cta" data-page="contact">Visit Us</button>
+    </div>
+
+    <button class="hamburger" id="ham">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div id="mob-nav">
+  <button class="mob-link" data-page="home">Home</button>
+  <button class="mob-link" data-page="about">About</button>
+  <button class="mob-link" data-page="retreat">Retreat Facility</button>
+  <button class="mob-link" data-page="advisory">Advisory Board</button>
+  <button class="mob-link" data-page="swami">Swami Gyankirti</button>
+  <button class="mob-link" data-page="gallery">Gallery</button>
+  <button class="mob-link" data-page="worldpeace">Centers for World Peace</button>
+  <button class="mob-link" data-page="sacredspaces">Sacred Spaces</button>
+  <button class="mob-link" data-page="carver">Carver Mandela Institute</button>
+  <button class="mob-link" data-page="eq-photongenie">Photon Genie</button>
+  <button class="mob-link" data-page="eq-photongenius">Photon Genius</button>
+  <button class="mob-link" data-page="eq-migun">Migun Bed</button>
+  <button class="mob-link" data-page="eq-sauna">Sauna</button>
+  <button class="mob-link" data-page="eq-hottub">Hot Tub</button>
+  <button class="mob-link" data-page="eq-bowflex">Bowflex Revolution</button>
+  <button class="mob-link" data-page="eq-treadmill">Treadmill</button>
+  <button class="mob-link" data-page="eq-inada">Inada Massage Chair</button>
+  <button class="mob-link" data-page="calendar">Calendar</button>
+  <button class="mob-link" data-page="events">Events</button>
+  <button class="mob-link" data-page="contact">Contact</button>
+  <button class="mob-link" data-page="donations">Donations</button>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     HOME
+═══════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <div class="hero-section" id="heroSection">
+    <div id="hero-orb"></div>
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow reveal" style="transition-delay:0.05s">Noah's Ark · Mount Croghan, South Carolina</div>
+          <h1 class="hero-h1 reveal" style="transition-delay:0.15s">Sacred Spaces for a <em>Restless</em> World.</h1>
+          <p class="hero-sub reveal" style="transition-delay:0.25s">Dedicated to the establishment of a global network of spiritual and healing spaces, facilitating health and the raising of consciousness on planet Earth.</p>
+          <div class="flex-gap reveal" style="transition-delay:0.35s">
+            <button class="btn btn-outline" data-page="about">Explore Our Mission</button>
+            <button class="btn" style="background:rgba(255,255,255,0.12);color:#fff;border:1.5px solid rgba(255,255,255,0.2)" data-page="contact">Plan a Visit</button>
+          </div>
+          <div class="hero-stats reveal" style="transition-delay:0.45s">
+            <div><div class="stat-val">432 Hz</div><div class="stat-key">Healing Resonance</div></div>
+            <div><div class="stat-val">Global</div><div class="stat-key">Network of Centers</div></div>
+            <div><div class="stat-val">All</div><div class="stat-key">Are Welcome</div></div>
+          </div>
+        </div>
+        <div class="hero-img-wrap" style="position:relative">
+          <!-- Slideshow -->
+          <div class="hero-slide active"><img src="wp-content/uploads/2017/08/IMG_9435-1024x681-640x480.jpg" alt="Sacred Space at Medissage" class="img-fade"/></div>
+          <div class="hero-slide"><img src="wp-content/uploads/2017/08/IMG_6021-1024x681-640x480.jpg" alt="Noah's Ark" class="img-fade"/></div>
+          <div class="hero-slide"><img src="wp-content/uploads/2017/08/IMG_5755-1024x681-640x480.jpg" alt="Retreat Facility" class="img-fade"/></div>
+          <div class="hero-slide"><img src="wp-content/uploads/2017/08/IMG_3850-1024x681-640x480.jpg" alt="Peaceful Grounds" class="img-fade"/></div>
+          <!-- Floating badge -->
+          <div class="hero-badge">
+            <span class="hero-badge-icon">🌿</span>
+            <div class="hero-badge-text">Noah's Ark<span>Mount Croghan, South Carolina</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Welcome banner -->
+  <div class="banner">
+    <div class="container">
+      <p class="reveal">"We are grateful that you are able to spend some of your valuable time at our humble web site. Here you can gather information about why we exist, where we can be found — and what our dreams and plans are for the future."</p>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow reveal">What We Do</div>
+      <h2 class="h2 reveal">Areas of Service</h2>
+      <p class="lead reveal">A comprehensive range of spiritual, health, and educational services designed to nurture the whole being — physical, mental, emotional, and spiritual.</p>
+      <div class="grid-3 mt-40 stagger">
+        <div class="card"><div class="card-icon">🧘</div><h3 class="h3">Inner Awareness & Meditation</h3><p class="body">Meditation and prayer provide the essential foundation for communion with the Divine. Ancient, traditional, and futuristic disciplines are all utilized.</p></div>
+        <div class="card"><div class="card-icon">💚</div><h3 class="h3">Holistic Health & Prevention</h3><p class="body">Educational programs, development of natural products, and the provision of preventive health and healing services — both traditional and non-traditional.</p></div>
+        <div class="card"><div class="card-icon">🌱</div><h3 class="h3">Human Empowerment</h3><p class="body">Educational programs, self-sufficiency skills, and the establishment of model spaces designed to uplift communities worldwide.</p></div>
+        <div class="card"><div class="card-icon">🌿</div><h3 class="h3">Environment & Wildlife</h3><p class="body">Environmental education, preservation of wildlife, and programs for the development of alternative and renewable sources of energy.</p></div>
+        <div class="card"><div class="card-icon">👶</div><h3 class="h3">Children's Programs</h3><p class="body">Ameliorating conditions for children through educational, recreational, rehabilitative programs, and direct intervention where applicable.</p></div>
+        <div class="card"><div class="card-icon">☮️</div><h3 class="h3">World Peace Initiative</h3><p class="body">A global network of sacred spaces designed to facilitate health and the raising of consciousness across every culture and community.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Image strip between sections -->
+  <div class="container" style="padding-top:0;padding-bottom:0">
+    <div class="img-strip reveal">
+      <img src="wp-content/uploads/2017/08/IMG_4768-1024x681-640x480.jpg" alt="Sacred Space" class="img-fade" onerror="this.style.display='none'"/>
+      <img src="wp-content/uploads/2017/08/IMG_5234-1-1024x681-640x480.jpg" alt="Community" class="img-fade" onerror="this.style.display='none'"/>
+      <img src="wp-content/uploads/2017/08/IMG_3812-1-1024x681-640x480.jpg" alt="Meditation" class="img-fade" onerror="this.style.display='none'"/>
+    </div>
+  </div>
+
+  <!-- Principles -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="eyebrow reveal">Our Philosophy</div>
+      <h2 class="h2 reveal">Guiding Principles</h2>
+      <div class="num-list stagger">
+        <div class="num-item"><span class="num-n">01</span><p class="num-body">Cater to the needs of each individual as a unique being — providing for the needs of the whole body: physical, mental, emotional, and spiritual.</p></div>
+        <div class="num-item"><span class="num-n">02</span><p class="num-body">Bring together the best of modern medicine with the best of the ancient traditions in a collaborative therapeutic milieu.</p></div>
+        <div class="num-item"><span class="num-n">03</span><p class="num-body">Dedicated to the restoration of wholeness in man, and the revival of the ancient and traditional mystical healing arts.</p></div>
+        <div class="num-item"><span class="num-n">04</span><p class="num-body">Research and develop natural products and services for the enhancement of health and human flourishing.</p></div>
+        <div class="num-item"><span class="num-n">05</span><p class="num-body">Provide a community environment where an energy-field can be created through inner work — serving as a catalyst to healing and transformation.</p></div>
+        <div class="num-item"><span class="num-n">06</span><p class="num-body">Be a safe-haven where all are welcome to seek solace, rest, recharge, recreate, rejuvenate, and replenish their energy.</p></div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /home -->
+
+
+<!-- ═══════════════════════════════════════
+     ABOUT
+═══════════════════════════════════════ -->
+<div id="page-about" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="about-split">
+        <div class="reveal-left">
+          <img class="about-img img-fade" src="wp-content/uploads/2017/08/IMG_4221-683x1024-640x480.jpg" alt="About Medissage"
+            onerror="this.src='wp-content/uploads/2017/08/IMG_9435-1024x681-640x480.jpg'"/>
+        </div>
+        <div class="reveal-right">
+          <div class="eyebrow">Our Story</div>
+          <h2 class="h2">About Medissage Centers</h2>
+          <p class="body">Dedicated to the establishment of a global network of spiritual and healing Spaces designed to facilitate health and the raising of consciousness on the planet Earth, under the Guidance of Swami Gyankirti.</p>
+          <p class="body">Feel free to write, call, or visit with us at Noah's Ark in South Carolina — the headquarters for our global movement, and a safe-haven where all are welcome.</p>
+          <div class="flex-gap mt-24">
+            <button class="btn btn-blue" data-page="contact">Get in Touch</button>
+            <button class="btn btn-outline" data-page="retreat">See the Retreat</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Photo strip -->
+  <div class="container" style="padding-bottom:0">
+    <div class="img-strip reveal">
+      <img src="wp-content/uploads/2017/08/IMG_5472-1-1024x681-640x480.jpg" alt="Retreat" class="img-fade" onerror="this.style.display='none'"/>
+      <img src="wp-content/uploads/2017/08/IMG_1810-1-1024x681-640x480.jpg" alt="Healing" class="img-fade" onerror="this.style.display='none'"/>
+      <img src="wp-content/uploads/2017/08/IMG_3829-1024x681-640x480.jpg" alt="Community" class="img-fade" onerror="this.style.display='none'"/>
+    </div>
+  </div>
+  <section class="section section-alt">
+    <div class="container">
+      <div class="eyebrow reveal">Mission</div>
+      <h2 class="h2 reveal">What Drives Us</h2>
+      <p class="lead reveal">Our mission is broad, compassionate, and rooted in the belief that every human being deserves access to healing, spiritual growth, and community.</p>
+      <div class="grid-3 mt-40 stagger">
+        <div class="card"><div class="card-icon">🌐</div><h3 class="h3">Global Network</h3><p class="body">Building a worldwide network of centers that serve as beacons of healing and conscious evolution for all people.</p></div>
+        <div class="card"><div class="card-icon">🔬</div><h3 class="h3">Bridging Medicine & Tradition</h3><p class="body">Bridging the gap between modern medicine and ancient wisdom traditions in an integrated healing environment.</p></div>
+        <div class="card"><div class="card-icon">✨</div><h3 class="h3">Consciousness Elevation</h3><p class="body">Through inner work, meditation, and community we create the conditions for healing and profound transformation.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     RETREAT
+═══════════════════════════════════════ -->
+<div id="page-retreat" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow reveal">Our Sanctuary</div>
+      <h2 class="h2 reveal">Retreat Facility at Noah's Ark</h2>
+      <p class="lead reveal">130 acres of woods, trails, fishing ponds, farm animals, wildlife, and comfortable living accommodations — a safe-haven in Mount Croghan, South Carolina where all are welcome.</p>
+      <!-- Collage photo grid -->
+      <div class="retreat-photos reveal-scale">
+        <div class="rp-main"><img src="wp-content/uploads/2017/08/IMG_9782-1024x683-640x480.jpg" alt="Noah's Ark grounds" class="img-fade" onerror="this.style.display='none'"/></div>
+        <div class="rp-side"><img src="wp-content/uploads/2017/08/IMG_5465_2-1-1024x683-640x480.jpg" alt="Outdoor spaces" class="img-fade" onerror="this.style.display='none'"/></div>
+        <div class="rp-side"><img src="wp-content/uploads/2017/08/IMG_4396-1-1024x681-640x480.jpg" alt="Retreat facility" class="img-fade" onerror="this.style.display='none'"/></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Offered -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="eyebrow reveal">What We Offer</div>
+      <h2 class="h2 reveal">Services</h2>
+      <div class="grid-3 mt-40 stagger">
+        <div class="card"><div class="card-icon">🧘</div><h3 class="h3">Meditation &amp; Inner Awareness</h3><p class="body">Meditation, prayer, Inner Awareness Training, and Spiritual Guidance &amp; Apprenticeship programs.</p></div>
+        <div class="card"><div class="card-icon">💆</div><h3 class="h3">Stress Management</h3><p class="body">Relaxation Training, Stress Management, and Energy Work &amp; Training for deep restoration.</p></div>
+        <div class="card"><div class="card-icon">🌿</div><h3 class="h3">Wholistic Health Services</h3><p class="body">Wholistic Health Services, Reiki Training (Usui &amp; Karuna), Healing Touch, and Migun Therapy Bed.</p></div>
+        <div class="card"><div class="card-icon">🧘‍♀️</div><h3 class="h3">Yoga</h3><p class="body">Yoga sessions in a serene natural environment — a practice for the body, mind, and spirit.</p></div>
+        <div class="card"><div class="card-icon">🥦</div><h3 class="h3">Vegetarian Cooking</h3><p class="body">Wholesome vegetarian cooking classes and meals prepared with care from the land.</p></div>
+        <div class="card"><div class="card-icon">💪</div><h3 class="h3">Human Empowerment</h3><p class="body">Self-sufficiency skills, community empowerment programs, and educational workshops.</p></div>
+        <div class="card"><div class="card-icon">🌲</div><h3 class="h3">Nature Walks</h3><p class="body">Guided nature walks through 130 acres of woods, trails, fishing ponds, and wildlife habitat.</p></div>
+        <div class="card"><div class="card-icon">🛶</div><h3 class="h3">Canoeing &amp; Camping</h3><p class="body">Canoeing on the ponds and camping in the natural beauty of the South Carolina landscape.</p></div>
+        <div class="card"><div class="card-icon">🎪</div><h3 class="h3">Events Hosting</h3><p class="body">A full-service retreat and events facility available for spiritual gatherings, workshops, and ceremonies.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facilities -->
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow reveal">On-Site</div>
+      <h2 class="h2 reveal">Facilities</h2>
+      <div class="grid-4 mt-40 stagger">
+        <div class="card" style="text-align:center"><div style="font-size:2rem;margin-bottom:12px">🏛️</div><h3 class="h3">Meeting &amp; Class Room</h3><p class="body">2,000 sq ft meeting and classroom space for groups, workshops, and gatherings.</p></div>
+        <div class="card" style="text-align:center"><div style="font-size:2rem;margin-bottom:12px">🎥</div><h3 class="h3">Media Room</h3><p class="body">61" HDTV projector with 80" wide screen for presentations and film screenings.</p></div>
+        <div class="card" style="text-align:center"><div style="font-size:2rem;margin-bottom:12px">🏊</div><h3 class="h3">Swimming Pool</h3><p class="body">On-site swimming pool for relaxation and aquatic wellness.</p></div>
+        <div class="card" style="text-align:center"><div style="font-size:2rem;margin-bottom:12px">♨️</div><h3 class="h3">Hot Tub</h3><p class="body">Hydrotherapy hot tub for muscle recovery and deep relaxation.</p></div>
+        <div class="card" style="text-align:center"><div style="font-size:2rem;margin-bottom:12px">🔥</div><h3 class="h3">Sauna</h3><p class="body">Traditional sauna for detoxification and cardiovascular wellness.</p></div>
+        <div class="card" style="text-align:center"><div style="font-size:2rem;margin-bottom:12px">🏃</div><h3 class="h3">Treadmill &amp; Home Gym</h3><p class="body">Professional treadmill and Bowflex Revolution Home Gym for fitness.</p></div>
+        <div class="card" style="text-align:center"><div style="font-size:2rem;margin-bottom:12px">🏓</div><h3 class="h3">Table Tennis</h3><p class="body">Table tennis for recreation and community bonding.</p></div>
+        <div class="card" style="text-align:center"><div style="font-size:2rem;margin-bottom:12px">📶</div><h3 class="h3">High Speed Internet</h3><p class="body">All-room high speed internet access throughout the facility.</p></div>
+      </div>
+      <!-- Second photo row -->
+      <div class="img-strip reveal" style="margin-top:48px">
+        <img src="wp-content/uploads/2017/08/IMG_2139-1-1024x681-640x480.jpg" alt="Gathering" class="img-fade" onerror="this.style.display='none'"/>
+        <img src="wp-content/uploads/2017/08/IMG_9588-1024x681-640x480.jpg" alt="Beauty" class="img-fade" onerror="this.style.display='none'"/>
+        <img src="wp-content/uploads/2017/08/IMG_1802-1-1024x681-640x480.jpg" alt="Path" class="img-fade" onerror="this.style.display='none'"/>
+      </div>
+      <div class="mt-40 reveal flex-gap">
+        <button class="btn btn-blue" data-page="contact">Plan Your Visit</button>
+        <button class="btn btn-outline" data-page="gallery">View Gallery</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     ADVISORY BOARD
+═══════════════════════════════════════ -->
+<div id="page-advisory" class="page">
+  <section class="section">
+    <div class="container" style="max-width:820px">
+      <div class="eyebrow reveal">Global Network</div>
+      <h2 class="h2 reveal">Advisory Board</h2>
+      <p class="lead reveal">A global human resources network — a brain-bank the organisation can call on for advice, guidance, information, referral services, and consultation on real projects.</p>
+      <div class="pull-quote mt-32 reveal">
+        <p>The internet creates a transcendent web-like structure that brings kindred spirits together, allowing for a sharing of human and material resources, for planning, and the eventual implementation of ideas on the material plane.</p>
+      </div>
+      <!-- Advisory image -->
+      <div class="cinematic-wrap reveal">
+        <img class="cinematic img-fade" src="wp-content/uploads/2017/08/IMG_3850-1024x681-640x480.jpg" alt="Advisory gathering" onerror="this.style.display='none'"/>
+      </div>
+      <div class="grid-2 mt-32 stagger">
+        <div class="card"><h3 class="h3">🌍 Global Reach</h3><p class="body">Membership is not limited to internet subscribers. All are welcome — from every walk of life and every corner of the world.</p></div>
+        <div class="card"><h3 class="h3">🧠 Think-Tank</h3><p class="body">An invaluable tool facilitating the organisation's growth as an international vehicle for human services, education, and transformation.</p></div>
+        <div class="card"><h3 class="h3">🤲 Volunteer Base</h3><p class="body">Serves as a resource base for volunteers, consultants, and other staffing requirements from time to time.</p></div>
+        <div class="card"><h3 class="h3">📋 Open Registration</h3><p class="body">Curriculum vitae and résumés are most welcome. Participation is voluntary and all supportive parties are invited.</p></div>
+      </div>
+      <div class="mt-40 reveal"><button class="btn btn-blue" data-page="contact">Register Your Interest</button></div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     SWAMI GYANKIRTI
+═══════════════════════════════════════ -->
+<div id="page-swami" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="swami-layout reveal">
+        <img class="swami-portrait img-fade"
+          src="wp-content/uploads/2017/08/IMG_4204-1-683x1024-640x480.jpg"
+          alt="Swami Gyankirti"
+          onerror="this.style.display='none'; document.getElementById('swamiEmoji').style.display='flex'"/>
+        <div class="swami-avatar" id="swamiEmoji" style="display:none">🕉️</div>
+        <div class="eyebrow">Spiritual Guide</div>
+        <h2 class="h2">Swami Gyankirti</h2>
+        <p class="body">Under the guidance of Swami Gyankirti, Medissage Centers has grown into a global movement dedicated to the establishment of sacred spaces for healing and spiritual empowerment.</p>
+        <div class="pull-quote mt-24" style="text-align:left">
+          <p>"We are spirits having a human experience. It is our joy to celebrate the integrity of the human spirit."</p>
+        </div>
+        <p class="body">Swami Gyankirti's vision bridges the ancient mystical healing arts with contemporary approaches to wellness, creating a unique synthesis that serves all who seek healing and transformation.</p>
+        <div class="flex-gap mt-32" style="justify-content:center">
+          <button class="btn btn-blue" data-page="contact">Connect With Us</button>
+          <button class="btn btn-outline" data-page="about">Learn More</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Bottom strip -->
+  <div class="container" style="padding-bottom:60px">
+    <div class="img-strip reveal">
+      <img src="wp-content/uploads/2017/08/IMG_3819-1-1024x681-640x480.jpg" alt="Wellness" class="img-fade" onerror="this.style.display='none'"/>
+      <img src="wp-content/uploads/2017/08/IMG_5755-1024x681-640x480.jpg" alt="Grounds" class="img-fade" onerror="this.style.display='none'"/>
+      <img src="wp-content/uploads/2017/08/IMG_0412-1.jpeg" alt="Community" class="img-fade" onerror="this.style.display='none'"/>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     GALLERY
+═══════════════════════════════════════ -->
+<div id="page-gallery" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">Visual Journey</div>
+      <h2 class="h2">Gallery</h2>
+      <p class="lead">Glimpses of our sacred spaces, community gatherings, and the serene natural environment of Noah's Ark.</p>
+      <div class="gallery-grid">
+        <div class="gal-item"><img src="wp-content/uploads/2017/08/IMG_9435-1024x681-640x480.jpg" alt="Retreat Facility" onerror="this.closest('.gal-item').style.display='none'"/><div class="gal-cap">Retreat Facility</div></div>
+        <div class="gal-item"><img src="wp-content/uploads/2017/08/IMG_6021-1024x681-640x480.jpg" alt="Noah's Ark" onerror="this.closest('.gal-item').style.display='none'"/><div class="gal-cap">Noah's Ark — South Carolina</div></div>
+        <div class="gal-item"><img src="wp-content/uploads/2017/08/IMG_4768-1024x681-640x480.jpg" alt="Sacred Space" onerror="this.closest('.gal-item').style.display='none'"/><div class="gal-cap">Sacred Space</div></div>
+        <div class="gal-item"><img src="wp-content/uploads/2017/08/IMG_4769-1-1024x681-640x480.jpg" alt="Meditation Garden" onerror="this.closest('.gal-item').style.display='none'"/><div class="gal-cap">Meditation Garden</div></div>
+        <div class="gal-item"><img src="wp-content/uploads/2017/08/IMG_5472-1-1024x681-640x480.jpg" alt="Healing Environment" onerror="this.closest('.gal-item').style.display='none'"/><div class="gal-cap">Healing Environment</div></div>
+        <div class="gal-item"><img src="wp-content/uploads/2017/08/IMG_5755-1024x681-640x480.jpg" alt="Natural Surroundings" onerror="this.closest('.gal-item').style.display='none'"/><div class="gal-cap">Natural Surroundings</div></div>
+        <div class="gal-item"><img src="wp-content/uploads/2017/08/IMG_5234-1-1024x681-640x480.jpg" alt="Community Gathering" onerror="this.closest('.gal-item').style.display='none'"/><div class="gal-cap">Community Gathering</div></div>
+        <div class="gal-item"><img src="wp-content/uploads/2017/08/IMG_4396-1-1024x681-640x480.jpg" alt="Retreat Grounds" onerror="this.closest('.gal-item').style.display='none'"/><div class="gal-cap">Retreat Grounds</div></div>
+        <div class="gal-item"><img src="wp-content/uploads/2017/08/IMG_5465_2-1-1024x683-640x480.jpg" alt="Outdoor Spaces" onerror="this.closest('.gal-item').style.display='none'"/><div class="gal-cap">Outdoor Spaces</div></div>
+        <div class="gal-item"><img src="wp-content/uploads/2017/08/IMG_4221-683x1024-640x480.jpg" alt="Serene Setting" onerror="this.closest('.gal-item').style.display='none'"/><div class="gal-cap">Serene Setting</div></div>
+        <div class="gal-item"><img src="wp-content/uploads/2017/08/IMG_4204-1-683x1024-640x480.jpg" alt="Spiritual Sanctuary" onerror="this.closest('.gal-item').style.display='none'"/><div class="gal-cap">Spiritual Sanctuary</div></div>
+        <div class="gal-item"><img src="wp-content/uploads/2017/08/IMG_3850-1024x681-640x480.jpg" alt="Peaceful Grounds" onerror="this.closest('.gal-item').style.display='none'"/><div class="gal-cap">Peaceful Grounds</div></div>
+        <div class="gal-item"><img src="wp-content/uploads/2017/08/IMG_3829-1024x681-640x480.jpg" alt="Retreat Life" onerror="this.closest('.gal-item').style.display='none'"/><div class="gal-cap">Retreat Life</div></div>
+        <div class="gal-item"><img src="wp-content/uploads/2017/08/IMG_1810-1-1024x681-640x480.jpg" alt="Healing Space" onerror="this.closest('.gal-item').style.display='none'"/><div class="gal-cap">Healing Space</div></div>
+        <div class="gal-item"><img src="wp-content/uploads/2017/08/IMG_2139-1-1024x681-640x480.jpg" alt="Sacred Gathering" onerror="this.closest('.gal-item').style.display='none'"/><div class="gal-cap">Sacred Gathering</div></div>
+        <div class="gal-item"><img src="wp-content/uploads/2017/08/IMG_3812-1-1024x681-640x480.jpg" alt="Meditation Hall" onerror="this.closest('.gal-item').style.display='none'"/><div class="gal-cap">Meditation Hall</div></div>
+        <div class="gal-item"><img src="wp-content/uploads/2017/08/IMG_3819-1-1024x681-640x480.jpg" alt="Wellness Center" onerror="this.closest('.gal-item').style.display='none'"/><div class="gal-cap">Wellness Center</div></div>
+        <div class="gal-item"><img src="wp-content/uploads/2017/08/IMG_1802-1-1024x681-640x480.jpg" alt="Nature Path" onerror="this.closest('.gal-item').style.display='none'"/><div class="gal-cap">Nature Path</div></div>
+        <div class="gal-item"><img src="wp-content/uploads/2017/08/IMG_0412-1.jpeg" alt="Community Life" onerror="this.closest('.gal-item').style.display='none'"/><div class="gal-cap">Community Life</div></div>
+        <div class="gal-item"><img src="wp-content/uploads/2017/08/IMG_9588-1024x681-640x480.jpg" alt="Retreat Beauty" onerror="this.closest('.gal-item').style.display='none'"/><div class="gal-cap">Retreat Beauty</div></div>
+        <div class="gal-item"><img src="wp-content/uploads/2017/08/IMG_9782-1024x683-640x480.jpg" alt="Sacred Land" onerror="this.closest('.gal-item').style.display='none'"/><div class="gal-cap">Sacred Land</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     WORLD PEACE
+═══════════════════════════════════════ -->
+<div id="page-worldpeace" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow reveal">Projects</div>
+      <h2 class="h2 reveal">Centers for World Peace</h2>
+      <p class="lead reveal">A new branch of Medissage Centers specifically created to respond to human and environmental crises, disasters, emergencies, and development needs.</p>
+      <div class="cinematic-wrap reveal">
+        <img class="cinematic img-fade" src="wp-content/uploads/2017/08/IMG_6021-1024x681-640x480.jpg" alt="World Peace" onerror="this.style.display='none'"/>
+      </div>
+      <div class="grid-3 mt-40 stagger">
+        <div class="card"><span class="card-tag">Relief & Development</span><h3 class="h3">Resource Generation</h3><p class="body">Serves as a resources-generation mechanism for the provision of developmental and relief funds for Medissage projects around the world.</p></div>
+        <div class="card"><span class="card-tag">Humanitarian</span><h3 class="h3">Equipment & Supplies</h3><p class="body">Acquisition and deployment of equipment and relief supplies, and the effective mobilization of human resources globally.</p></div>
+        <div class="card"><span class="card-tag">Sustainability</span><h3 class="h3">Long-Term Development</h3><p class="body">The long-term development of Medissage as a sustainable and responsible Donor-Agency committed to global healing.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     SACRED SPACES
+═══════════════════════════════════════ -->
+<div id="page-sacredspaces" class="page">
+  <section class="section">
+    <div class="container" style="max-width:760px">
+      <div class="eyebrow reveal">Projects</div>
+      <h2 class="h2 reveal">Medissage Sacred Spaces</h2>
+      <div class="pull-quote mt-24 reveal">
+        <p>"We are spirits having a human experience. It is our joy to celebrate the integrity of the human spirit."</p>
+      </div>
+      <p class="body mt-16 reveal">A Spiritual Reality — Sacred Spaces are intentionally designed environments that hold and amplify spiritual energy, creating containers for deep transformation, healing, and communion with the Divine.</p>
+      <p class="body reveal">Why spiritual? Because the root of all healing is the recognition that we are more than our bodies — we are consciousness itself, temporarily clothed in form.</p>
+      <button class="btn btn-blue mt-32 reveal" data-page="contact">Learn More</button>
+    </div>
+    <!-- Full-width atmospheric image -->
+    <div class="container" style="max-width:760px;padding-top:0;padding-bottom:0">
+      <div class="cinematic-wrap reveal" style="margin-top:36px">
+        <img class="cinematic img-fade" src="wp-content/uploads/2017/08/IMG_4769-1-1024x681-640x480.jpg" alt="Sacred Space" style="height:260px" onerror="this.style.display='none'"/>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     CARVER MANDELA
+═══════════════════════════════════════ -->
+<div id="page-carver" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow reveal">Projects</div>
+      <h2 class="h2 reveal">Carver Mandela Institute</h2>
+      <h3 class="h3 reveal" style="color:var(--blue-600);font-style:italic;font-size:1.1rem;margin-top:-6px;margin-bottom:16px;font-family:'Playfair Display',serif">"Three Schools, One Heart"</h3>
+      <p class="lead reveal">Named in honor of George Washington Carver and Nelson Mandela — two towering figures of human empowerment, scientific innovation, and moral courage — this institute embodies their combined legacy.</p>
+      <div class="cinematic-wrap reveal">
+        <img class="cinematic img-fade" src="wp-content/uploads/2017/08/IMG_3812-1-1024x681-640x480.jpg" alt="Community" style="height:300px" onerror="this.style.display='none'"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- School of Healing -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="eyebrow reveal">School One</div>
+      <h2 class="h2 reveal">School of Healing</h2>
+      <p class="lead reveal">Dedicated to the preservation and advancement of healing traditions — bridging ancient wisdom with contemporary health sciences for the benefit of all.</p>
+      <div class="grid-3 mt-40 stagger">
+        <div class="card"><span class="card-tag">Medicine</span><h3 class="h3">Traditional Medicine &amp; Healing Arts</h3><p class="body">Study and practice of traditional medicine, healing arts &amp; sciences, and natural health education.</p></div>
+        <div class="card"><span class="card-tag">Research</span><h3 class="h3">Natural Products R&amp;D</h3><p class="body">Research and development of natural products for the enhancement of health and human flourishing.</p></div>
+        <div class="card"><span class="card-tag">Spiritual</span><h3 class="h3">Spiritual Practices</h3><p class="body">Sacred spiritual practices forming the foundation of the healing work — meditation, prayer, and contemplative disciplines.</p></div>
+        <div class="card"><span class="card-tag">Elder Care</span><h3 class="h3">Elder &amp; End-of-Life Care</h3><p class="body">Compassionate, holistic programs supporting elders and those at the threshold of transition.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- School of Art -->
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow reveal">School Two</div>
+      <h2 class="h2 reveal">School of Art</h2>
+      <p class="lead reveal">Celebrating the full spectrum of human creative expression — preserving cultural heritage and fostering cross-cultural dialogue through the arts.</p>
+      <div class="img-strip reveal">
+        <img src="wp-content/uploads/2017/08/IMG_0412-1.jpeg" alt="Community" class="img-fade" onerror="this.style.display='none'"/>
+        <img src="wp-content/uploads/2017/08/IMG_3829-1024x681-640x480.jpg" alt="Gathering" class="img-fade" onerror="this.style.display='none'"/>
+        <img src="wp-content/uploads/2017/08/IMG_5472-1-1024x681-640x480.jpg" alt="Sacred Space" class="img-fade" onerror="this.style.display='none'"/>
+      </div>
+      <div class="grid-3 mt-40 stagger">
+        <div class="card"><span class="card-tag">Creative Arts</span><h3 class="h3">Art in All Forms</h3><p class="body">Creation and appreciation of art in all forms — visual, performing, musical, literary, and beyond.</p></div>
+        <div class="card"><span class="card-tag">Heritage</span><h3 class="h3">Music Preservation</h3><p class="body">Preservation of musical traditions from diverse cultures, with special focus on African heritage and global folk traditions.</p></div>
+        <div class="card"><span class="card-tag">Community</span><h3 class="h3">Cross-Cultural Forums</h3><p class="body">Cross-cultural showcases, forums, and exchanges that celebrate diversity and foster mutual understanding.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- School of Education -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="eyebrow reveal">School Three</div>
+      <h2 class="h2 reveal">School of Education</h2>
+      <p class="lead reveal">Empowering communities through practical knowledge, sustainable living skills, and the tools needed to build a better world.</p>
+      <div class="grid-3 mt-40 stagger">
+        <div class="card"><span class="card-tag">Environment</span><h3 class="h3">Humans &amp; Environment</h3><p class="body">Conservation, alternative energy, organic farming, and sustainable land stewardship in harmony with nature.</p></div>
+        <div class="card"><span class="card-tag">Technology</span><h3 class="h3">Communications &amp; IT</h3><p class="body">Information technology, communications, and information retrieval &amp; library systems for community empowerment.</p></div>
+        <div class="card"><span class="card-tag">Service</span><h3 class="h3">Community Service</h3><p class="body">Humanitarian relief, community service programs, and model alternative living projects worldwide.</p></div>
+        <div class="card"><span class="card-tag">Building</span><h3 class="h3">Construction &amp; Design</h3><p class="body">Practical skills in woodwork, masonry, construction, and design — building the sacred spaces of the future.</p></div>
+        <div class="card"><span class="card-tag">Empowerment</span><h3 class="h3">Community Living</h3><p class="body">Alternative and intentional community living models — practical frameworks for sustainable, values-based communities.</p></div>
+      </div>
+      <div class="mt-40 reveal">
+        <button class="btn btn-blue" data-page="contact">Learn More &amp; Get Involved</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     EQUIPMENT
+═══════════════════════════════════════ -->
+<!-- ═══ PHOTON GENIE ═══ -->
+<div id="page-eq-photongenie" class="page">
+  <section class="section">
+    <div class="container" style="max-width:820px">
+      <div class="eyebrow reveal">Equipment · Noah's Ark</div>
+      <h2 class="h2 reveal">The Photon Genie</h2>
+      <div class="cinematic-wrap reveal">
+        <img class="cinematic img-fade" src="wp-content/uploads/2017/08/IMG_3819-1-1024x681-640x480.jpg" alt="Photon Genie" style="height:300px" onerror="this.style.display='none'"/>
+      </div>
+      <p class="body mt-32 reveal">The Photon Genie is a full-spectrum frequency device developed by Ed Skilling and the Skilling Institute. It re-establishes the cells' normal vibrational frequency, devitalizes pathogens (bacteria, viruses, fungi), breaks up blockages and barrier tissues, and detoxifies both the lymphatic and circulatory systems by moving the lymph.</p>
+      <div class="grid-3 mt-32 stagger">
+        <div class="card"><h3 class="h3">🦠 Cellular Rejuvenation</h3><p class="body">Re-establishes normal cellular vibrational frequencies, energizing and balancing at the deepest level.</p></div>
+        <div class="card"><h3 class="h3">🔬 Pathogen Devitalization</h3><p class="body">Devitalizes bacteria, viruses, fungi, and other pathogens that inhibit health and vitality.</p></div>
+        <div class="card"><h3 class="h3">🌊 Lymphatic Detox</h3><p class="body">Breaks up blockages and barrier tissues, detoxifying the lymphatic and circulatory systems.</p></div>
+        <div class="card"><h3 class="h3">💊 Pain &amp; Joint Relief</h3><p class="body">Used for pain relief, joint conditions, skin disorders, injury recovery, and inflammation.</p></div>
+        <div class="card"><h3 class="h3">😴 Stress &amp; Sleep</h3><p class="body">Effective for stress management, improved sleep, and general immune system strengthening.</p></div>
+        <div class="card"><h3 class="h3">🦠 Infections</h3><p class="body">Supports recovery from infections by energetically targeting and neutralizing pathogens.</p></div>
+      </div>
+      <div class="flex-gap mt-40 reveal">
+        <button class="btn btn-blue" data-page="contact">Inquire About Sessions</button>
+        <button class="btn btn-outline" data-page="eq-photongenius">See Photon Genius →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══ PHOTON GENIUS ═══ -->
+<div id="page-eq-photongenius" class="page">
+  <section class="section">
+    <div class="container" style="max-width:820px">
+      <div class="eyebrow reveal">Equipment · Noah's Ark</div>
+      <h2 class="h2 reveal">The Photon Genius</h2>
+      <div class="cinematic-wrap reveal">
+        <img class="cinematic img-fade" src="wp-content/uploads/2017/08/IMG_5234-1-1024x681-640x480.jpg" alt="Photon Genius" style="height:300px" onerror="this.style.display='none'"/>
+      </div>
+      <p class="body mt-32 reveal">The Photon Genius is an advanced full-spectrum noble gas infrared light therapy system, delivering a comprehensive range of regenerative health benefits in every session.</p>
+      <div class="grid-3 mt-32 stagger">
+        <div class="card"><h3 class="h3">🔥 Calorie Burning</h3><p class="body">Burns up to 700 calories per session through deep infrared thermal activity.</p></div>
+        <div class="card"><h3 class="h3">💆 Stress &amp; Fatigue Relief</h3><p class="body">Relieves tension, stress, and fatigue — restoring calm and clarity.</p></div>
+        <div class="card"><h3 class="h3">🛡️ Immune System</h3><p class="body">Renews and strengthens the immune system for long-term vitality.</p></div>
+        <div class="card"><h3 class="h3">❤️ Cardiovascular</h3><p class="body">Normalizes cholesterol, lowers blood pressure, and improves cardiovascular conditioning.</p></div>
+        <div class="card"><h3 class="h3">✨ Skin &amp; Cellulite</h3><p class="body">Improves skin tone and clarity, clears cellulite, and promotes weight loss.</p></div>
+        <div class="card"><h3 class="h3">🦴 Joints &amp; Lymph</h3><p class="body">Decreases joint stiffness, stimulates cellular/enzyme activity, and improves lymphatic flow.</p></div>
+        <div class="card"><h3 class="h3">🌿 Longevity</h3><p class="body">Promotes longevity, cellular regeneration, and overall quality of life.</p></div>
+        <div class="card"><h3 class="h3">🧬 Cellular Activation</h3><p class="body">Stimulates cellular and enzyme activity for deep biological renewal.</p></div>
+      </div>
+      <div class="flex-gap mt-40 reveal">
+        <button class="btn btn-blue" data-page="contact">Inquire About Sessions</button>
+        <button class="btn btn-outline" data-page="eq-migun">See Migun Bed →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══ MIGUN BED ═══ -->
+<div id="page-eq-migun" class="page">
+  <section class="section">
+    <div class="container" style="max-width:820px">
+      <div class="eyebrow reveal">Equipment · Noah's Ark</div>
+      <h2 class="h2 reveal">Migun Bed</h2>
+      <div class="cinematic-wrap reveal">
+        <img class="cinematic img-fade" src="wp-content/uploads/2017/08/IMG_4768-1024x681-640x480.jpg" alt="Migun Bed" style="height:300px" onerror="this.style.display='none'"/>
+      </div>
+      <p class="body mt-32 reveal">The Migun Bed is a far-infrared thermal massage bed that combines traditional acupressure and jade stone therapy with modern thermal technology. Available at Noah's Ark for guests and retreat participants.</p>
+      <div class="grid-2 mt-32 stagger">
+        <div class="card"><h3 class="h3">🪨 Jade Stone Therapy</h3><p class="body">Heated jade probes deliver gentle acupressure along the spine, stimulating meridian points and energy flow.</p></div>
+        <div class="card"><h3 class="h3">♨️ Far-Infrared Heat</h3><p class="body">Deep penetrating far-infrared heat promotes circulation, detoxification, and muscle relaxation.</p></div>
+        <div class="card"><h3 class="h3">🦴 Spinal Alignment</h3><p class="body">Designed to support spinal health, reduce back pain, and improve posture through repeated sessions.</p></div>
+        <div class="card"><h3 class="h3">😌 Deep Relaxation</h3><p class="body">Promotes a profound state of relaxation, supporting sleep quality and stress recovery.</p></div>
+      </div>
+      <div class="flex-gap mt-40 reveal">
+        <button class="btn btn-blue" data-page="contact">Inquire About Sessions</button>
+        <button class="btn btn-outline" data-page="eq-sauna">See Sauna →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══ SAUNA ═══ -->
+<div id="page-eq-sauna" class="page">
+  <section class="section">
+    <div class="container" style="max-width:820px">
+      <div class="eyebrow reveal">Equipment · Noah's Ark</div>
+      <h2 class="h2 reveal">Sauna</h2>
+      <div class="cinematic-wrap reveal">
+        <img class="cinematic img-fade" src="wp-content/uploads/2017/08/IMG_9588-1024x681-640x480.jpg" alt="Sauna" style="height:300px" onerror="this.style.display='none'"/>
+      </div>
+      <p class="body mt-32 reveal">Our on-site sauna is a traditional dry sauna available to all retreat guests at Noah's Ark — a time-tested tool for detoxification, cardiovascular health, and deep relaxation.</p>
+      <div class="grid-2 mt-32 stagger">
+        <div class="card"><h3 class="h3">🧹 Detoxification</h3><p class="body">Sweating in the sauna is one of the most effective and natural forms of deep body detoxification.</p></div>
+        <div class="card"><h3 class="h3">❤️ Cardiovascular Health</h3><p class="body">Regular sauna use supports heart health, circulation, and blood pressure regulation.</p></div>
+        <div class="card"><h3 class="h3">😌 Stress Relief</h3><p class="body">The heat induces a deep state of relaxation, releasing tension held in muscles and the nervous system.</p></div>
+        <div class="card"><h3 class="h3">✨ Skin Renewal</h3><p class="body">Opens pores, improves skin tone, and promotes cellular renewal throughout the body.</p></div>
+      </div>
+      <div class="flex-gap mt-40 reveal">
+        <button class="btn btn-blue" data-page="contact">Inquire About Use</button>
+        <button class="btn btn-outline" data-page="eq-hottub">See Hot Tub →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══ HOT TUB ═══ -->
+<div id="page-eq-hottub" class="page">
+  <section class="section">
+    <div class="container" style="max-width:820px">
+      <div class="eyebrow reveal">Equipment · Noah's Ark</div>
+      <h2 class="h2 reveal">Hot Tub</h2>
+      <div class="cinematic-wrap reveal">
+        <img class="cinematic img-fade" src="wp-content/uploads/2017/08/IMG_1802-1-1024x681-640x480.jpg" alt="Hot Tub" style="height:300px" onerror="this.style.display='none'"/>
+      </div>
+      <p class="body mt-32 reveal">Our hydrotherapy hot tub is available to all guests at Noah's Ark — an excellent tool for muscle recovery, stress relief, and wholistic relaxation amidst the natural beauty of South Carolina.</p>
+      <div class="grid-2 mt-32 stagger">
+        <div class="card"><h3 class="h3">💪 Muscle Recovery</h3><p class="body">Warm jet hydrotherapy soothes sore muscles and accelerates physical recovery after activity.</p></div>
+        <div class="card"><h3 class="h3">🧠 Stress Relief</h3><p class="body">The combination of heat, buoyancy, and massage jets creates a deeply calming experience.</p></div>
+        <div class="card"><h3 class="h3">🩸 Circulation</h3><p class="body">Warm water immersion supports healthy blood flow and cardiovascular function.</p></div>
+        <div class="card"><h3 class="h3">🌿 Natural Setting</h3><p class="body">Enjoy the hot tub surrounded by the 130-acre natural landscape of Noah's Ark.</p></div>
+      </div>
+      <div class="flex-gap mt-40 reveal">
+        <button class="btn btn-blue" data-page="contact">Inquire About Use</button>
+        <button class="btn btn-outline" data-page="eq-bowflex">See Bowflex →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══ BOWFLEX ═══ -->
+<div id="page-eq-bowflex" class="page">
+  <section class="section">
+    <div class="container" style="max-width:820px">
+      <div class="eyebrow reveal">Equipment · Noah's Ark</div>
+      <h2 class="h2 reveal">Bowflex Revolution Home Gym</h2>
+      <div class="cinematic-wrap reveal">
+        <img class="cinematic img-fade" src="wp-content/uploads/2017/08/IMG_3812-1-1024x681-640x480.jpg" alt="Bowflex Home Gym" style="height:300px" onerror="this.style.display='none'"/>
+      </div>
+      <p class="body mt-32 reveal">The Bowflex Revolution Home Gym is a complete full-body strength and conditioning system available at Noah's Ark — enabling guests to maintain their fitness practice in a serene retreat environment.</p>
+      <div class="grid-2 mt-32 stagger">
+        <div class="card"><h3 class="h3">💪 Full-Body Strength</h3><p class="body">Over 100 exercises targeting every major muscle group for comprehensive strength development.</p></div>
+        <div class="card"><h3 class="h3">🔄 Versatile Training</h3><p class="body">Adjustable resistance and multiple cable positions for varied, functional movement patterns.</p></div>
+        <div class="card"><h3 class="h3">🏡 Space-Efficient</h3><p class="body">An entire gym in a compact unit — allowing full fitness capabilities within the retreat facility.</p></div>
+        <div class="card"><h3 class="h3">🌱 Mind-Body Fitness</h3><p class="body">Combine physical training with the meditative environment of Noah's Ark for holistic wellness.</p></div>
+      </div>
+      <div class="flex-gap mt-40 reveal">
+        <button class="btn btn-blue" data-page="contact">Inquire About Use</button>
+        <button class="btn btn-outline" data-page="eq-treadmill">See Treadmill →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══ TREADMILL ═══ -->
+<div id="page-eq-treadmill" class="page">
+  <section class="section">
+    <div class="container" style="max-width:820px">
+      <div class="eyebrow reveal">Equipment · Noah's Ark</div>
+      <h2 class="h2 reveal">Treadmill</h2>
+      <div class="cinematic-wrap reveal">
+        <img class="cinematic img-fade" src="wp-content/uploads/2017/08/IMG_5755-1024x681-640x480.jpg" alt="Treadmill" style="height:300px" onerror="this.style.display='none'"/>
+      </div>
+      <p class="body mt-32 reveal">A professional-grade treadmill available at Noah's Ark for cardiovascular fitness and meditative movement — complement your inner work with physical vitality in a peaceful retreat environment.</p>
+      <div class="grid-2 mt-32 stagger">
+        <div class="card"><h3 class="h3">❤️ Cardiovascular Fitness</h3><p class="body">Maintain and improve cardiovascular health with consistent aerobic training during your retreat stay.</p></div>
+        <div class="card"><h3 class="h3">🧘 Meditative Walking</h3><p class="body">Use rhythmic walking as a meditative practice — a moving meditation for body and mind.</p></div>
+        <div class="card"><h3 class="h3">⚡ Energy &amp; Vitality</h3><p class="body">Regular aerobic exercise enhances energy levels, mood, and mental clarity throughout your stay.</p></div>
+        <div class="card"><h3 class="h3">🏃 All Levels</h3><p class="body">Adjustable speed and incline for walkers, joggers, and runners of all fitness levels.</p></div>
+      </div>
+      <div class="flex-gap mt-40 reveal">
+        <button class="btn btn-blue" data-page="contact">Inquire About Use</button>
+        <button class="btn btn-outline" data-page="eq-inada">See Inada Massage Chair →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══ INADA DREAM WAVE ═══ -->
+<div id="page-eq-inada" class="page">
+  <section class="section">
+    <div class="container" style="max-width:820px">
+      <div class="eyebrow reveal">Equipment · Noah's Ark</div>
+      <h2 class="h2 reveal">Inada Dream Wave Massage Chair</h2>
+      <div class="cinematic-wrap reveal">
+        <img class="cinematic img-fade" src="wp-content/uploads/2017/08/IMG_4204-1-683x1024-640x480.jpg" alt="Inada Massage Chair" style="height:300px;object-position:top" onerror="this.style.display='none'"/>
+      </div>
+      <p class="body mt-32 reveal">The Inada Dream Wave is a world-class shiatsu and Swedish massage chair — considered one of the finest massage chairs ever made. Available at Noah's Ark for deep relaxation and therapeutic massage at the touch of a button.</p>
+      <div class="grid-2 mt-32 stagger">
+        <div class="card"><h3 class="h3">🤲 Shiatsu Massage</h3><p class="body">Deep shiatsu massage techniques targeting pressure points throughout the back, neck, and shoulders.</p></div>
+        <div class="card"><h3 class="h3">🌊 Swedish Massage</h3><p class="body">Gentle Swedish massage strokes promote circulation, relaxation, and muscle tension release.</p></div>
+        <div class="card"><h3 class="h3">🦴 Full Body Coverage</h3><p class="body">Head-to-toe coverage including legs, feet, arms, and the full length of the spine.</p></div>
+        <div class="card"><h3 class="h3">⚙️ Customizable</h3><p class="body">Multiple programs and intensity settings allow each guest to tailor the experience to their needs.</p></div>
+      </div>
+      <div class="flex-gap mt-40 reveal">
+        <button class="btn btn-blue" data-page="contact">Inquire About Sessions</button>
+        <button class="btn btn-outline" data-page="eq-photongenie">← Back to Photon Genie</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     EVENTS
+═══════════════════════════════════════ -->
+<div id="page-events" class="page">
+
+  <!-- HERO BANNER -->
+  <section class="section" style="padding-bottom:0">
+    <div class="container">
+      <div class="eyebrow reveal">Sacred Gatherings</div>
+      <h2 class="h2 reveal">Events &amp; Retreats</h2>
+      <p class="lead reveal">Join us at Noah's Ark — Mount Croghan, South Carolina — for silent retreats, healing intensives, spiritual celebrations, and global community gatherings. All are welcome.</p>
+      <!-- 2025 Feature -->
+      <div class="ev-feature reveal-scale" style="margin-top:40px">
+        <img src="wp-content/uploads/2025/02/PHOTO-2025-02-17-16-27-46-663x1024.jpg" alt="2025 Event" class="ev-feature-img img-fade" onerror="this.style.display='none'"/>
+        <div class="ev-feature-body">
+          <span class="ev-badge ev-badge-current">Latest · 2025</span>
+          <h3 class="ev-title">2025 Healing &amp; Spiritual Empowerment</h3>
+          <p class="ev-desc">Our newest gathering — a sacred space for healing, community, and the raising of consciousness. Join us at Noah's Ark as we continue our mission of global transformation.</p>
+          <button class="btn btn-blue" data-page="contact">Inquire &amp; Register</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEALING UPDATE 2023 -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="eyebrow reveal">2023</div>
+      <h2 class="h2 reveal">Healing Update</h2>
+      <div class="ev-split reveal">
+        <div class="ev-split-img">
+          <img src="wp-content/uploads/2023/03/healing_update-1024x1024.png" alt="Healing Update 2023" class="img-fade" onerror="this.style.display='none'"/>
+        </div>
+        <div class="ev-split-body">
+          <span class="ev-badge">Retreat · 2023</span>
+          <h3 class="ev-title">Healing Update</h3>
+          <p class="ev-desc">A focused healing intensive at Noah's Ark — bringing together practitioners, seekers, and community members for deep inner work and collective renewal.</p>
+          <button class="btn btn-outline mt-16" data-page="contact">Learn More</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2020 EVENTS -->
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow reveal">2020</div>
+      <h2 class="h2 reveal">2020 Events</h2>
+      <div class="ev-cards stagger" style="margin-top:32px">
+        <div class="ev-card">
+          <div class="ev-card-img-wrap"><img src="wp-content/uploads/2019/04/EOY_main_lores.jpg" alt="End of Year Retreat" class="img-fade" onerror="this.style.display='none'"/></div>
+          <div class="ev-card-body">
+            <span class="ev-badge">Dec 2020</span>
+            <h3 class="ev-card-title">End of Year Silent Empowerment Retreat &amp; Celebration</h3>
+            <p class="ev-card-desc">A powerful close to the year — gathering in sacred silence, empowerment ceremonies, and joyful celebration at Noah's Ark.</p>
+          </div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-card-img-wrap"><img src="wp-content/uploads/2019/04/WhatsApp-Image-2020-10-29-at-1.36.44-PM.jpeg" alt="2020 End of Year Retreat" class="img-fade" onerror="this.style.display='none'"/></div>
+          <div class="ev-card-body">
+            <span class="ev-badge">Oct 2020</span>
+            <h3 class="ev-card-title">2020 Silent Empowerment &amp; Celebration</h3>
+            <p class="ev-card-desc">Community gathering in the spirit of empowerment, healing, and celebration — bringing the global Medissage family together.</p>
+          </div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-card-img-wrap"><img src="wp-content/uploads/2019/04/marchRetreat2020.jpg" alt="March Retreat 2020" class="img-fade" onerror="this.style.display='none'"/></div>
+          <div class="ev-card-body">
+            <span class="ev-badge">Mar 2020</span>
+            <h3 class="ev-card-title">March Retreat 2020</h3>
+            <p class="ev-card-desc">A spring gathering at Noah's Ark — meditation, community healing, and deep immersion in the natural surroundings of South Carolina.</p>
+          </div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-card-img-wrap"><img src="wp-content/uploads/2019/04/silent_balloons_.jpg" alt="Silent Celebration" class="img-fade" onerror="this.style.display='none'"/></div>
+          <div class="ev-card-body">
+            <span class="ev-badge">2020 Celebration</span>
+            <h3 class="ev-card-title">Silent Celebration at Noah's Ark</h3>
+            <p class="ev-card-desc">Silence and celebration woven together — a uniquely joyful expression of inner peace shared with the community.</p>
+          </div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-card-img-wrap"><img src="wp-content/uploads/2019/04/PHOTO-2022-04-07-18-00-37.jpg" alt="Spring 2022" class="img-fade" onerror="this.style.display='none'"/></div>
+          <div class="ev-card-body">
+            <span class="ev-badge">Apr 2022</span>
+            <h3 class="ev-card-title">Spring Gathering 2022</h3>
+            <p class="ev-card-desc">A vibrant spring community event — healing sessions, sacred gatherings, and renewal in the grounds of Noah's Ark.</p>
+          </div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-card-img-wrap"><img src="wp-content/uploads/2017/08/med_main.jpg" alt="Annual Gathering" class="img-fade" onerror="this.style.display='none'"/></div>
+          <div class="ev-card-body">
+            <span class="ev-badge">Annual</span>
+            <h3 class="ev-card-title">Annual Medissage Gathering</h3>
+            <p class="ev-card-desc">Our flagship annual gathering — community, healing, meditation, and spiritual empowerment for all who attend.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NORWAY EVENTS -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="eyebrow reveal">Medissage Norway</div>
+      <h2 class="h2 reveal">International Retreats</h2>
+      <p class="lead reveal">Medissage Centers extends its reach globally — with retreats and healing gatherings held in Norway and beyond.</p>
+      <div class="ev-cards stagger" style="margin-top:32px">
+        <div class="ev-card">
+          <div class="ev-card-img-wrap"><img src="wp-content/uploads/2019/04/medissage_norway_beyondUnderstanding.jpg" alt="Beyond Understanding" class="img-fade" onerror="this.style.display='none'"/></div>
+          <div class="ev-card-body">
+            <span class="ev-badge ev-badge-norway">Norway</span>
+            <h3 class="ev-card-title">Beyond Understanding — Finding Peace Within</h3>
+            <p class="ev-card-desc">A profound retreat hosted by Medissage Norway — an intimate journey beyond the mind into the stillness of pure being.</p>
+          </div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-card-img-wrap"><img src="wp-content/uploads/2019/04/exploringDeepHires.jpg" alt="Exploring the Deep" class="img-fade" onerror="this.style.display='none'"/></div>
+          <div class="ev-card-body">
+            <span class="ev-badge ev-badge-norway">Norway</span>
+            <h3 class="ev-card-title">Exploring the Deep — An Intimate Journey into the Source of Being</h3>
+            <p class="ev-card-desc">A deeply immersive retreat exploring the nature of consciousness, healing, and the source of being — guided by Swami Gyankirti.</p>
+          </div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-card-img-wrap"><img src="wp-content/uploads/2019/09/silentEmpowerment_hires.jpg" alt="Silent Empowerment" class="img-fade" onerror="this.style.display='none'"/></div>
+          <div class="ev-card-body">
+            <span class="ev-badge ev-badge-norway">Norway</span>
+            <h3 class="ev-card-title">Silent Empowerment Retreat</h3>
+            <p class="ev-card-desc">Silence as a vehicle for empowerment — a transformative retreat creating the conditions for deep inner healing and awakening.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SILENT RETREATS -->
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow reveal">Signature Retreats</div>
+      <h2 class="h2 reveal">Silent Retreats &amp; Celebrations</h2>
+      <p class="lead reveal">Our signature silent retreats are the heart of the Medissage experience — spaces of profound stillness, community, and transformation.</p>
+      <div class="ev-cards stagger" style="margin-top:32px">
+        <div class="ev-card">
+          <div class="ev-card-img-wrap"><img src="wp-content/uploads/2017/08/silentRetreatArt_LORES.jpg" alt="Silent Retreat & Celebration" class="img-fade" onerror="this.style.display='none'"/></div>
+          <div class="ev-card-body">
+            <span class="ev-badge">Annual</span>
+            <h3 class="ev-card-title">Silent Retreat &amp; Celebration</h3>
+            <p class="ev-card-desc">Silence and celebration in sacred community — our annual retreat brings together seekers from across the world for healing and transformation.</p>
+          </div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-card-img-wrap"><img src="wp-content/uploads/2017/08/Silent-Retreat-2017.jpg" alt="Silent Retreat 2017" class="img-fade" onerror="this.style.display='none'"/></div>
+          <div class="ev-card-body">
+            <span class="ev-badge">2017</span>
+            <h3 class="ev-card-title">Silent Retreat 2017</h3>
+            <p class="ev-card-desc">A memorable gathering — days of deep silence, meditation, and communal healing at the Noah's Ark retreat facility.</p>
+          </div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-card-img-wrap"><img src="wp-content/uploads/2017/08/swami_silent_web2.jpg" alt="Swami Silent Retreat" class="img-fade" onerror="this.style.display='none'"/></div>
+          <div class="ev-card-body">
+            <span class="ev-badge">Annual</span>
+            <h3 class="ev-card-title">Swami Gyankirti — Silent Retreat</h3>
+            <p class="ev-card-desc">Under the direct guidance of Swami Gyankirti — a rare opportunity for deep immersion in the silence and wisdom of the spiritual path.</p>
+          </div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-card-img-wrap"><img src="wp-content/uploads/2017/08/swami_spring_lores-1.jpg" alt="Spring Retreat" class="img-fade" onerror="this.style.display='none'"/></div>
+          <div class="ev-card-body">
+            <span class="ev-badge">Spring</span>
+            <h3 class="ev-card-title">Spring Retreat with Swami Gyankirti</h3>
+            <p class="ev-card-desc">Renewal in the natural beauty of South Carolina — guided meditation, sacred community, and the joy of spiritual spring.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THEMED RETREATS -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="eyebrow reveal">Themed Retreats</div>
+      <h2 class="h2 reveal">Special Gatherings</h2>
+      <div class="ev-cards stagger" style="margin-top:32px">
+        <div class="ev-card">
+          <div class="ev-card-img-wrap"><img src="wp-content/uploads/2017/08/dharma_.jpg" alt="Dharma Retreat" class="img-fade" onerror="this.style.display='none'"/></div>
+          <div class="ev-card-body">
+            <span class="ev-badge">Dharma</span>
+            <h3 class="ev-card-title">Dharma Gathering</h3>
+            <p class="ev-card-desc">An exploration of dharmic wisdom, spiritual law, and the path of right living — grounded in ancient teachings and living practice.</p>
+          </div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-card-img-wrap"><img src="wp-content/uploads/2017/08/riverOcean_updated.jpg" alt="River to Ocean" class="img-fade" onerror="this.style.display='none'"/></div>
+          <div class="ev-card-body">
+            <span class="ev-badge">Retreat</span>
+            <h3 class="ev-card-title">River to Ocean — A Journey Home</h3>
+            <p class="ev-card-desc">Exploring the mystical path from the individual self to the vast ocean of consciousness — a deeply contemplative retreat experience.</p>
+          </div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-card-img-wrap"><img src="wp-content/uploads/2017/08/silence_updated.jpg" alt="Into Silence" class="img-fade" onerror="this.style.display='none'"/></div>
+          <div class="ev-card-body">
+            <span class="ev-badge">Retreat</span>
+            <h3 class="ev-card-title">Into Silence</h3>
+            <p class="ev-card-desc">A retreat dedicated entirely to the practice of silence — dropping all noise to discover the peace that lies at the core of all existence.</p>
+          </div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-card-img-wrap"><img src="wp-content/uploads/2017/08/depths_web.jpg" alt="Into the Depths" class="img-fade" onerror="this.style.display='none'"/></div>
+          <div class="ev-card-body">
+            <span class="ev-badge">Retreat</span>
+            <h3 class="ev-card-title">Into the Depths</h3>
+            <p class="ev-card-desc">A courageous descent into the deeper layers of the self — moving beyond the surface into the profound stillness of the innermost being.</p>
+          </div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-card-img-wrap"><img src="wp-content/uploads/2017/08/survivalPrep_LORES.jpg" alt="Survival Prep" class="img-fade" onerror="this.style.display='none'"/></div>
+          <div class="ev-card-body">
+            <span class="ev-badge">Workshop</span>
+            <h3 class="ev-card-title">Survival Preparedness Workshop</h3>
+            <p class="ev-card-desc">Practical skills for self-sufficiency and resilience — combining spiritual grounding with real-world preparedness knowledge.</p>
+          </div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-card-img-wrap"><img src="wp-content/uploads/2019/04/osho_blackbg.png" alt="Osho Celebration" class="img-fade" onerror="this.style.display='none'"/></div>
+          <div class="ev-card-body">
+            <span class="ev-badge">Celebration</span>
+            <h3 class="ev-card-title">Osho Celebration of Life</h3>
+            <p class="ev-card-desc">Celebrating the wisdom of Osho — meditation, music, dance, and the joy of conscious living in community.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOTAL ECLIPSE 2017 -->
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow reveal">Special Event · 2017</div>
+      <h2 class="h2 reveal">Total Solar Eclipse Celebration</h2>
+      <p class="lead reveal">Noah's Ark was directly in the path of totality for the 2017 Total Solar Eclipse — we marked this rare cosmic event with a special gathering and ceremony.</p>
+      <div class="ev-eclipse-grid reveal-scale" style="margin-top:40px">
+        <div class="ev-eclipse-img" style="grid-column:1;grid-row:1/3">
+          <img src="wp-content/uploads/2017/08/00001-2.jpg" alt="Eclipse Brochure Page 1" class="img-fade" onerror="this.style.display='none'"/>
+          <div class="gal-cap" style="opacity:1">Eclipse Event — Page 1</div>
+        </div>
+        <div class="ev-eclipse-img">
+          <img src="wp-content/uploads/2017/08/00002.jpg" alt="Eclipse Brochure Page 2" class="img-fade" onerror="this.style.display='none'"/>
+          <div class="gal-cap" style="opacity:1">Eclipse Event — Page 2</div>
+        </div>
+        <div class="ev-eclipse-img">
+          <img src="wp-content/uploads/2017/08/00001.jpg" alt="Eclipse Event Photo" class="img-fade" onerror="this.style.display='none'"/>
+          <div class="gal-cap" style="opacity:1">Eclipse Gathering</div>
+        </div>
+        <div class="ev-eclipse-img">
+          <img src="wp-content/uploads/2019/04/8c7a2603-a67f-4228-9f0e-49f9f2564ab5.jpg" alt="Community" class="img-fade" onerror="this.style.display='none'"/>
+          <div class="gal-cap" style="opacity:1">Community</div>
+        </div>
+        <div class="ev-eclipse-img">
+          <img src="wp-content/uploads/2019/04/c5ba2eb8-9c69-4e64-8e9b-865106e709eb.jpg" alt="Sacred Gathering" class="img-fade" onerror="this.style.display='none'"/>
+          <div class="gal-cap" style="opacity:1">Sacred Gathering</div>
+        </div>
+      </div>
+      <div class="flex-gap mt-32 reveal">
+        <a href="wp-content/uploads/2017/08/Eclipse2017.pdf" target="_blank" class="btn btn-blue">📄 Eclipse PDF Schedule</a>
+        <a href="wp-content/uploads/2017/08/Elivation_Event.pdf" target="_blank" class="btn btn-outline">📄 Elevation PDF Schedule</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section-alt">
+    <div class="container" style="text-align:center;max-width:640px">
+      <div class="eyebrow reveal" style="justify-content:center">All Are Welcome</div>
+      <h2 class="h2 reveal">Join Our Next Gathering</h2>
+      <p class="lead reveal" style="margin:0 auto 32px">Reach out to learn about upcoming retreats, register your interest, or simply come and be with us at Noah's Ark.</p>
+      <div class="flex-gap reveal" style="justify-content:center">
+        <button class="btn btn-blue" data-page="contact">Register Your Interest</button>
+        <button class="btn btn-outline" data-page="gallery">View Gallery</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     CONTACT
+═══════════════════════════════════════ -->
+<div id="page-contact" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow reveal">Come Find Us</div>
+      <h2 class="h2 reveal">Contact</h2>
+      <p class="lead reveal">We'd love to hear from you. Reach out to learn more, plan a visit, or join our global community.</p>
+      <!-- Contact hero image -->
+      <div class="cinematic-wrap reveal">
+        <img class="cinematic img-fade" src="wp-content/uploads/2017/08/IMG_9435-1024x681-640x480.jpg" alt="Noah's Ark" style="height:240px" onerror="this.style.display='none'"/>
+      </div>
+      <div class="contact-grid reveal">
+        <div>
+          <h3 class="h3 mt-8">Medissage Centers</h3>
+          <div class="info-block mt-24">
+            <div class="info-row"><div class="info-icon">📍</div><div><div class="info-label">Address</div><div class="info-val">1117 Black Creek Church Road<br/>Mount Croghan, South Carolina 29727</div></div></div>
+            <div class="info-row"><div class="info-icon">📞</div><div><div class="info-label">Phone</div><div class="info-val">+1 (843) 658-7062 &nbsp;·&nbsp; +1 (843) 658-7063</div></div></div>
+            <div class="info-row"><div class="info-icon">📠</div><div><div class="info-label">Fax</div><div class="info-val">+1 (843) 658-7065</div></div></div>
+            <div class="info-row"><div class="info-icon">✉️</div><div><div class="info-label">Email</div><div class="info-val">medissage@sprintmail.com</div></div></div>
+          </div>
+          <button class="badge mt-16" data-page="contact">🇳🇴 Also visit Medissage Norway</button>
+        </div>
+        <form class="form-card" onsubmit="return false">
+          <div class="form-row"><div class="form-2"><div><label class="form-label">Your Name</label><input class="form-input" type="text" placeholder="Full name"/></div><div><label class="form-label">Email</label><input class="form-input" type="email" placeholder="your@email.com"/></div></div></div>
+          <div class="form-row"><div class="form-2"><div><label class="form-label">Phone</label><input class="form-input" type="tel" placeholder="+1 (000) 000-0000"/></div><div><label class="form-label">Subject</label><input class="form-input" type="text" placeholder="How can we help?"/></div></div></div>
+          <div class="form-row"><label class="form-label">Message</label><textarea class="form-textarea" placeholder="Tell us about yourself and what brings you here…"></textarea></div>
+          <button class="btn btn-blue" style="width:100%;justify-content:center">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     CALENDAR
+═══════════════════════════════════════ -->
+<div id="page-calendar" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow reveal">Schedule</div>
+      <h2 class="h2 reveal">Calendar</h2>
+      <p class="lead reveal">Medissage Centers for Health, Growth &amp; Transformation — view our upcoming retreats, events, workshops, and community gatherings at Noah's Ark.</p>
+      <div class="cinematic-wrap reveal">
+        <img class="cinematic img-fade" src="wp-content/uploads/2017/08/IMG_6021-1024x681-640x480.jpg" alt="Noah's Ark" style="height:280px" onerror="this.style.display='none'"/>
+      </div>
+      <div class="pull-quote mt-40 reveal">
+        <p>"The calendar of our events is a living document — reflecting the ever-evolving spiritual journey of our community. New gatherings emerge as the spirit moves."</p>
+      </div>
+      <div class="event-list stagger" style="margin-top:40px">
+        <div class="event-row">
+          <div class="event-date"><div class="event-day">🌸</div><div class="event-mon">Spring</div></div>
+          <div class="event-sep"></div>
+          <div><div class="event-name">Spring Healing Retreat</div><div class="event-meta">Noah's Ark, South Carolina · Multi-day · All levels welcome</div></div>
+        </div>
+        <div class="event-row">
+          <div class="event-date"><div class="event-day">☀️</div><div class="event-mon">Summer</div></div>
+          <div class="event-sep"></div>
+          <div><div class="event-name">Summer Solstice Meditation &amp; Ceremony</div><div class="event-meta">Sunrise ceremony · Noah's Ark grounds · Open to all</div></div>
+        </div>
+        <div class="event-row">
+          <div class="event-date"><div class="event-day">🍂</div><div class="event-mon">Autumn</div></div>
+          <div class="event-sep"></div>
+          <div><div class="event-name">Fall Silent Retreat &amp; Empowerment</div><div class="event-meta">Silent retreat · Community gathering · Registration open</div></div>
+        </div>
+        <div class="event-row">
+          <div class="event-date"><div class="event-day">❄️</div><div class="event-mon">Dec</div></div>
+          <div class="event-sep"></div>
+          <div><div class="event-name">End of Year Silent Empowerment Retreat &amp; Celebration</div><div class="event-meta">Annual gathering · Noah's Ark · All are welcome</div></div>
+        </div>
+        <div class="event-row">
+          <div class="event-date"><div class="event-day">🌐</div><div class="event-mon">Online</div></div>
+          <div class="event-sep"></div>
+          <div><div class="event-name">Advisory Board Open Forum</div><div class="event-meta">Virtual &amp; In-person · Open registration · Global community</div></div>
+        </div>
+        <div class="event-row">
+          <div class="event-date"><div class="event-day">🇳🇴</div><div class="event-mon">Norway</div></div>
+          <div class="event-sep"></div>
+          <div><div class="event-name">Medissage Norway Retreat</div><div class="event-meta">International · Visit <a href="http://www.medissage.no" target="_blank" style="color:var(--blue-500)">medissage.no</a> for schedule</div></div>
+        </div>
+      </div>
+      <div class="mt-40 reveal flex-gap">
+        <button class="btn btn-blue" data-page="contact">Register Your Interest</button>
+        <button class="btn btn-outline" data-page="events">View All Events</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     DONATIONS
+═══════════════════════════════════════ -->
+<div id="page-donations" class="page">
+  <section class="section">
+    <div class="container" style="max-width:720px">
+      <div class="eyebrow reveal">Support Our Mission</div>
+      <h2 class="h2 reveal">Donations</h2>
+      <p class="lead reveal">Your generous support helps us maintain Noah's Ark, expand our global network of sacred spaces, and continue our mission of healing and transformation for all.</p>
+      <div class="cinematic-wrap reveal">
+        <img class="cinematic img-fade" src="wp-content/uploads/2017/08/IMG_9435-1024x681-640x480.jpg" alt="Support Medissage" style="height:260px" onerror="this.style.display='none'"/>
+      </div>
+      <div class="pull-quote mt-40 reveal">
+        <p>"Every contribution — large or small — helps sustain the sacred space of Noah's Ark and supports our global mission of healing, empowerment, and the raising of consciousness."</p>
+      </div>
+      <div class="grid-2 mt-40 stagger">
+        <div class="card"><div class="card-icon">🏡</div><h3 class="h3">Support Noah's Ark</h3><p class="body">Help us maintain and develop the 130-acre Noah's Ark retreat facility in South Carolina — the heart of our global mission.</p></div>
+        <div class="card"><div class="card-icon">🌐</div><h3 class="h3">Global Expansion</h3><p class="body">Support the establishment of new Medissage Centers around the world — sacred spaces for healing and transformation.</p></div>
+        <div class="card"><div class="card-icon">☮️</div><h3 class="h3">Centers for World Peace</h3><p class="body">Fund humanitarian relief, development projects, and the Centers for World Peace global initiative.</p></div>
+        <div class="card"><div class="card-icon">🎓</div><h3 class="h3">Education &amp; Empowerment</h3><p class="body">Support educational programs, the Carver Mandela Institute, and human empowerment initiatives worldwide.</p></div>
+      </div>
+      <!-- DONATION BUTTONS -->
+      <div class="form-card mt-40 reveal" style="text-align:center">
+        <div style="font-size:2.5rem;margin-bottom:12px">🙏</div>
+        <h3 class="h3" style="font-size:1.25rem;margin-bottom:6px">Make a Donation</h3>
+        <p class="body" style="margin-bottom:32px;max-width:440px;margin-left:auto;margin-right:auto">Choose your preferred way to give. Every contribution — large or small — directly supports our mission at Noah's Ark and around the world.</p>
+
+        <!-- Two donate buttons side by side -->
+        <div style="display:flex;flex-wrap:wrap;gap:32px;justify-content:center;align-items:center;margin-bottom:28px">
+
+          <!-- PayPal -->
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+            <span style="font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-faint)">Donate via PayPal</span>
+            <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+              <input type="hidden" name="cmd" value="_donations"/>
+              <input type="hidden" name="bn" value="TipsandTricks_SP"/>
+              <input type="hidden" name="business" value="medissage@sprintmail.com"/>
+              <input type="hidden" name="rm" value="0"/>
+              <input type="hidden" name="currency_code" value="USD"/>
+              <input type="image"
+                src="https://www.paypal.com/en_US/i/btn/btn_donateCC_LG.gif"
+                name="submit"
+                alt="PayPal — The safer, easier way to pay online."
+                style="cursor:pointer;transition:opacity 0.2s;border:none;background:none"
+                onmouseover="this.style.opacity='0.85'"
+                onmouseout="this.style.opacity='1'"/>
+            </form>
+          </div>
+
+          <!-- Divider -->
+          <div style="width:1px;height:60px;background:var(--gray-200);flex-shrink:0"></div>
+
+          <!-- Zeffy -->
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+            <span style="font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-faint)">Donate via Zeffy</span>
+            <a href="https://www.zeffy.com/en-US/donation-form/8034a5af-cf8e-4ef6-974f-f9320d4fc47a"
+               target="_blank" rel="noopener"
+               style="display:block;transition:opacity 0.2s;border:none"
+               onmouseover="this.style.opacity='0.85'"
+               onmouseout="this.style.opacity='1'">
+              <img src="wp-content/uploads/2025/02/Zeffy-button-1024x339.png"
+                   alt="Donate Using Zeffy"
+                   style="height:44px;width:auto;display:block;border:none"
+                   onerror="this.outerHTML='<span style=\'display:inline-flex;align-items:center;gap:8px;padding:10px 24px;background:#FF6B35;color:#fff;border-radius:99px;font-weight:700;font-size:0.9rem\'>Donate via Zeffy</span>'"/>
+            </a>
+          </div>
+        </div>
+
+        <p class="body" style="font-size:0.75rem;color:var(--text-faint);margin-top:8px">
+          Medissage Centers · 1117 Black Creek Church Road · Mount Croghan, SC 29727<br/>
+          medissage@sprintmail.com · +1 (843) 658-7062
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-row">
+          <img class="footer-logo-img" src="wp-content/uploads/2017/08/cropped-medissage_transparent.png" alt="Medissage"
+            onerror="this.style.display='none'; document.getElementById('footerLogoText').style.display='block'"/>
+          <span class="footer-logo-name" id="footerLogoText" style="display:none">Medissage</span>
+        </div>
+        <p>A global network of sacred spaces dedicated to healing, transformation, and the raising of human consciousness on planet Earth.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <button class="footer-link" data-page="home">Home</button>
+        <button class="footer-link" data-page="about">About</button>
+        <button class="footer-link" data-page="retreat">Retreat Facility</button>
+        <button class="footer-link" data-page="gallery">Gallery</button>
+        <button class="footer-link" data-page="calendar">Calendar</button>
+        <button class="footer-link" data-page="events">Events</button>
+        <button class="footer-link" data-page="donations">Donations</button>
+        <a class="footer-link" href="http://www.medissage.no" target="_blank" rel="noopener">Medissage Norway ↗</a>
+      </div>
+      <div class="footer-col">
+        <h4>Projects</h4>
+        <button class="footer-link" data-page="worldpeace">Centers for World Peace</button>
+        <button class="footer-link" data-page="sacredspaces">Sacred Spaces</button>
+        <button class="footer-link" data-page="carver">Carver Mandela Institute</button>
+        <button class="footer-link" data-page="eq-photongenie">Photon Genie</button>
+        <button class="footer-link" data-page="eq-photongenius">Photon Genius</button>
+        <button class="footer-link" data-page="eq-migun">Migun Bed</button>
+        <button class="footer-link" data-page="eq-inada">Inada Massage Chair</button>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <button class="footer-link" data-page="advisory">Advisory Board</button>
+        <button class="footer-link" data-page="swami">Swami Gyankirti</button>
+        <button class="footer-link" data-page="contact">Contact</button>
+        <button class="footer-link" data-page="donations">Donations</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© Medissage Centers · 1117 Black Creek Church Road, Mount Croghan, SC 29727</span>
+      <span>medissage@sprintmail.com · +1 (843) 658-7062</span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════
+     SCRIPT
+═══════════════════════════════════════ -->
+<script>
+/* ── PAGE ROUTER ── */
+function showPage(id, pushState) {
+  if (!id) return;
+  // Validate page exists
+  const target = document.getElementById('page-' + id);
+  if (!target) return;
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  target.classList.add('active', 'page-enter');
+  target.addEventListener('animationend', () => target.classList.remove('page-enter'), { once: true });
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === id));
+  document.querySelectorAll('.mob-link').forEach(b => b.classList.toggle('active', b.dataset.page === id));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.getElementById('mob-nav').classList.remove('open');
+  document.getElementById('ham').querySelectorAll('span').forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+  // trigger reveal on newly shown page
+  setTimeout(() => revealVisible(), 80);
+
+  // ── Update URL hash so reload restores the same page ──
+  if (pushState !== false) {
+    history.pushState({ page: id }, '', '#' + id);
+  }
+}
+
+// Restore page from URL hash on load / back-forward
+function restoreFromHash() {
+  const hash = window.location.hash.replace('#', '').trim();
+  const validPage = hash && document.getElementById('page-' + hash);
+  showPage(validPage ? hash : 'home', false);
+}
+
+// Handle browser back/forward buttons
+window.addEventListener('popstate', (e) => {
+  const id = (e.state && e.state.page) || window.location.hash.replace('#', '') || 'home';
+  showPage(id, false);
+});
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-page]');
+  if (btn && btn.dataset.page) showPage(btn.dataset.page);
+});
+
+/* ── DROPDOWNS ── */
+document.querySelectorAll('.dd-trigger').forEach(t => {
+  t.addEventListener('click', e => {
+    e.stopPropagation();
+    const dd = t.closest('.nav-dd');
+    const open = dd.classList.contains('open');
+    document.querySelectorAll('.nav-dd').forEach(d => d.classList.remove('open'));
+    if (!open) dd.classList.add('open');
+  });
+});
+document.addEventListener('click', () => document.querySelectorAll('.nav-dd').forEach(d => d.classList.remove('open')));
+
+/* ── HAMBURGER ── */
+document.getElementById('ham').addEventListener('click', () => {
+  const open = document.getElementById('mob-nav').classList.toggle('open');
+  const s = document.getElementById('ham').querySelectorAll('span');
+  if (open) { s[0].style.transform = 'rotate(45deg) translate(5px,5px)'; s[1].style.opacity = '0'; s[2].style.transform = 'rotate(-45deg) translate(5px,-5px)'; }
+  else { s.forEach(x => { x.style.transform = ''; x.style.opacity = ''; }); }
+});
+
+/* ── SCROLL TOP ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('top-btn').classList.toggle('show', scrollY > 400);
+  // navbar scroll shadow
+  document.getElementById('navbar').classList.toggle('scrolled', scrollY > 10);
+  // run reveal check on scroll
+  revealVisible();
+});
+document.getElementById('top-btn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* ── LOGO fix ── */
+const logoImg = document.getElementById('navLogoImg');
+if (logoImg) logoImg.style.filter = 'none';
+
+/* ── SCROLL REVEAL ── */
+function revealVisible() {
+  const selectors = '.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger';
+  const activePage = document.querySelector('.page.active');
+  if (!activePage) return;
+  activePage.querySelectorAll(selectors).forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+      el.classList.add('visible');
+    }
+  });
+}
+
+// Use IntersectionObserver for efficiency
+if ('IntersectionObserver' in window) {
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  function observeAll() {
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger').forEach(el => {
+      revealObs.observe(el);
+    });
+  }
+  observeAll();
+  // Re-observe when pages are shown (elements become visible in DOM)
+  const origShowPage = showPage;
+  window.addEventListener('DOMContentLoaded', observeAll);
+} else {
+  // Fallback: scroll-based
+  window.addEventListener('scroll', revealVisible);
+  revealVisible();
+}
+
+/* ── IMG FADE ON LOAD ── */
+document.querySelectorAll('.img-fade').forEach(img => {
+  if (img.complete && img.naturalWidth > 0) {
+    img.classList.add('loaded');
+  } else {
+    img.addEventListener('load', () => img.classList.add('loaded'));
+    img.addEventListener('error', () => img.classList.add('loaded'));
+  }
+});
+
+/* ── HERO SLIDESHOW ── */
+(function() {
+  const slides = document.querySelectorAll('.hero-slide');
+  if (!slides.length) return;
+  let cur = 0;
+  function nextSlide() {
+    slides[cur].classList.remove('active');
+    cur = (cur + 1) % slides.length;
+    slides[cur].classList.add('active');
+  }
+  setInterval(nextSlide, 4000);
+})();
+
+/* ── CURSOR ORB ── */
+(function() {
+  const hero   = document.getElementById('heroSection');
+  const orb    = document.getElementById('hero-orb');
+  if (!hero || !orb) return;
+
+  let mouseX = 0, mouseY = 0;   // raw mouse pos relative to hero
+  let orbX   = 0, orbY   = 0;   // current orb pos (lerped)
+  let inside  = false;
+  let rafId   = null;
+
+  const LERP = 0.072; // lower = more lag / floatier feel
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  function tick() {
+    orbX = lerp(orbX, mouseX, LERP);
+    orbY = lerp(orbY, mouseY, LERP);
+    orb.style.transform = `translate(${orbX}px, ${orbY}px) translate(-50%, -50%)`;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  hero.addEventListener('mouseenter', () => {
+    inside = true;
+    orb.style.opacity = '1';
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  });
+
+  hero.addEventListener('mouseleave', () => {
+    inside = false;
+    orb.style.opacity = '0';
+    cancelAnimationFrame(rafId);
+    rafId = null;
+  });
+
+  hero.addEventListener('mousemove', (e) => {
+    const rect = hero.getBoundingClientRect();
+    mouseX = e.clientX - rect.left;
+    mouseY = e.clientY - rect.top;
+  });
+})();
+
+/* ── Restore page from URL hash on initial load ── */
+restoreFromHash();
+setTimeout(revealVisible, 200);
+</script>
+</body>
+</html>
